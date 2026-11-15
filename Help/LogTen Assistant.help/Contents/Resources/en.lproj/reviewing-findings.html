@@ -1,0 +1,154 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Review findings</title>
+  <meta name="AppleTitle" content="Review findings">
+  <meta name="description" content="Decide what each finding deserves: mark it for correction, fix it yourself in LogTen, keep the entry as logged, or ask for more evidence, with a note to yourself.">
+  <meta name="keywords" content="review, findings, decision, mark for correction, fix in logten, keep as logged, needs more evidence, reset decision, note, correction, undo, export, search, scope, inspector">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="reviewing-findings" id="reviewing-findings"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>Review findings</h1>
+
+<p>An audit is only a first opinion. You decide what each finding deserves, and LogTen Assistant
+remembers: your decision carries over the next time the audit runs, so you aren’t asked about the
+same finding twice.</p>
+
+<h2>Look at a finding</h2>
+
+<p>Open a page of findings in the sidebar, then select a finding. The inspector shows what the
+check found and why, any flight data that backs it up, the fix it proposes, and the logbook
+entry itself.</p>
+
+<figure class="screenshot">
+  <picture>
+    <source srcset="images/finding-inspector-dark.webp" media="(prefers-color-scheme: dark)">
+    <img src="images/finding-inspector.webp" width="260" height="562"
+      alt="The inspector for a Seat Time finding: the check’s explanation and recommendation, the proposed correction, the flight’s details, and the decision buttons at the bottom.">
+  </picture>
+</figure>
+
+<p>Some findings offer more than one way to fix the entry. Choose the one you want from the menu
+under <strong>Corrections</strong> before you mark the finding for correction.</p>
+
+<h2>Open the flight elsewhere</h2>
+
+<p>The inspector’s <strong>Links</strong> section opens the flight in other places:</p>
+
+<ul>
+  <li><strong>Show in LogTen</strong> brings LogTen forward with the flight selected in its list.
+    LogTen has no way for another app to open a flight, so LogTen Assistant selects it the way you
+    would, which needs the Accessibility permission. The first time, macOS asks you to allow LogTen
+    Assistant in System Settings ▸ Privacy &amp; Security ▸ Accessibility; allow it, then click
+    <strong>Show in LogTen</strong> again.</li>
+  <li><strong>Open in FlySto</strong> opens each FlySto log matched to the flight.</li>
+  <li><strong>ADS-B Track</strong> shows the aircraft’s track on adsb.lol for the day of the
+    flight. It appears when the aircraft has an N-number or an ICAO address in Logbook
+    Settings.</li>
+</ul>
+
+<h2>Make a decision</h2>
+
+<p>Click a button at the bottom of the inspector:</p>
+
+<ul>
+  <li><strong>Mark for Correction:</strong> The logbook is wrong and the proposed fix is right. The
+    fix moves to the <strong>Approved</strong> page, ready to apply.</li>
+  <li><strong>Fix in LogTen:</strong> The logbook is wrong, and you’ll change the entry yourself in
+    LogTen. This takes the place of Mark for Correction when LogTen Assistant has no fix to
+    offer. The finding moves to the <strong>Approved</strong> page, and when you apply fixes it’s
+    listed with a button that shows the entry in LogTen.</li>
+  <li><strong>Keep as Logged:</strong> The logbook is right as it is.</li>
+</ul>
+
+<p>The buttons toggle. Once a finding is marked to fix, or kept as logged, that button reads
+<strong>Mark as Unreviewed</strong>; click it to change your mind.</p>
+
+<p>More choices are in the More Decisions menu (the circle with three dots):</p>
+
+<ul>
+  <li><strong>Fix in LogTen:</strong> When a fix is offered but you’d rather change the entry
+    yourself.</li>
+  <li><strong>Needs More Evidence:</strong> You can’t tell yet.</li>
+  <li><strong>Reset Decision:</strong> Go back to not reviewed.</li>
+</ul>
+
+<p>Click <strong>Show in LogTen</strong> to look at the flight in LogTen while you decide.</p>
+
+<p>Marking a finding doesn’t change your logbook. That happens only when you apply the fix; see
+<a href="applying-fixes.html">Apply fixes to your logbook</a>.</p>
+
+<h2>Work through findings quickly</h2>
+
+<p>The same decisions are in the <strong>Review</strong> menu, with keyboard shortcuts. After you
+decide a finding, the next one is selected for you.</p>
+
+<table>
+  <tr><th>Action</th><th>Shortcut</th></tr>
+  <tr><td>Mark for Correction, Fix in LogTen or Mark to Fix, as the inspector’s button reads; again to mark as unreviewed</td><td><kbd>Command-Return</kbd></td></tr>
+  <tr><td>Fix in LogTen when a fix is offered</td><td><kbd>Option-Command-Return</kbd></td></tr>
+  <tr><td>Keep as Logged; again to mark as unreviewed</td><td><kbd>Command-Delete</kbd></td></tr>
+  <tr><td>Needs More Evidence</td><td><kbd>Command-E</kbd></td></tr>
+  <tr><td>Go to the next finding you haven’t reviewed</td><td><kbd>Command-]</kbd></td></tr>
+  <tr><td>Go to the previous finding you haven’t reviewed</td><td><kbd>Command-[</kbd></td></tr>
+</table>
+
+<p>In the list, <kbd>Space</kbd> does the same as <kbd>Command-Return</kbd> but stays on the
+finding. You can also Control-click a finding in the list to decide it. Changed your mind? Choose
+<strong>Edit</strong> &#9656; <strong>Undo</strong> (<kbd>Command-Z</kbd>).</p>
+
+<h2>Leave yourself a note</h2>
+
+<p>Type in the <strong>Note to yourself</strong> field below the buttons, for example what to change
+in LogTen. The note is shown again beside the finding when you fix it, and it’s included when you
+export findings. Only you read it; it doesn’t change the fix. Press <kbd>Command-Return</kbd> while
+you’re typing to decide the finding with the note.</p>
+
+<h2>Decide several findings at once</h2>
+
+<p>Select several findings, then click a decision. The inspector says how many are already marked to
+fix and how the rest would be fixed:</p>
+
+<ul>
+  <li>Findings LogTen Assistant can correct are marked for correction.</li>
+  <li>Findings it can’t correct are marked to fix in LogTen.</li>
+  <li>A finding with more than one fix to choose from is left as it is. Select it on its own and
+    pick a fix first.</li>
+</ul>
+
+<p>The button is named for what it will do: <strong>Mark for Correction</strong>,
+<strong>Fix in LogTen</strong>, or <strong>Mark to Fix</strong> when the selection holds both kinds.
+Once every finding it can mark is marked, it reads <strong>Mark as Unreviewed</strong>. Fix in LogTen
+in the More Decisions menu marks every selected finding to fix by hand. Notes apply to one finding
+at a time.</p>
+
+<h2>Narrow the list</h2>
+
+<ul>
+  <li>Type in the search field in the toolbar to show only matching findings.</li>
+  <li>Click <strong>90 Days</strong>, <strong>This Year</strong> or <strong>All</strong> above the
+    list to limit findings to recent flights.</li>
+  <li>Click a column heading to sort by it. To show more columns, such as Route or Proposed Change,
+    Control-click any column heading.</li>
+</ul>
+
+<h2>Take your review with you</h2>
+
+<p>To keep a copy outside the app, choose <strong>File</strong> &#9656; <strong>Export
+Findings…</strong>. It saves a spreadsheet (CSV) of every finding with its flight, problem,
+correction, your decision and your note.</p>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="audit-and-fix.html">Find problems with Audit &amp; Fix</a></li>
+    <li><a href="applying-fixes.html">Apply fixes to your logbook</a></li>
+    <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+  </ul>
+</div>
+
+</body>
+</html>

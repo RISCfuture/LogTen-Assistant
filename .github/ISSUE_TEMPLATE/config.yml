@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support and help
+    url: https://riscfuture.github.io/LogTen-Assistant/support.html
+    about: Questions about using the app, and the help book.
+  - name: Report a security vulnerability
+    url: https://github.com/RISCfuture/LogTen-Assistant/security/advisories/new
+    about: Report vulnerabilities privately, not in a public issue.
