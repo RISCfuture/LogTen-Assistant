@@ -1,0 +1,18 @@
+# The package modules' public API is consumed across module boundaries, and the package's own
+# tests are not part of the indexed scheme, so public declarations stay.
+retain_public: true
+retain_swift_ui_previews: true
+# Codable wire-format DTO properties, the local record `package let` fields
+# (Approach/Flight/Person/Place), and Core Data-backed assign-only properties are written for the
+# wire/record shape but not all read back.
+retain_assign_only_properties: true
+# @objc(...)/@NSManaged Core Data entities and their relationships/attributes are
+# accessed by the Core Data runtime and via key paths / predicate format strings that
+# Periphery cannot see.
+retain_objc_accessible: true
+report_exclude:
+  # The App Intents metadata extractor reads each intent's static `description`, which no code does.
+  - "**/AppIntents/LogbookIntents.swift"
+  - "**/LogTen AssistantTests/**"
+  - "**/LogTen AssistantUITests/**"
+  - "**/Tests/**"

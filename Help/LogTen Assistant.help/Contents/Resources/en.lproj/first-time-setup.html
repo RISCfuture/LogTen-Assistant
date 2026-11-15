@@ -1,0 +1,86 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Set up a logbook for the first time</title>
+  <meta name="AppleTitle" content="Set up a logbook for the first time">
+  <meta name="description" content="Logbook Setup: the pilot profile, custom fields, aircraft, places and data sources LogTen Assistant asks about before it audits a logbook for the first time.">
+  <meta name="keywords" content="setup, first time, first run, logbook setup, pilot, owner, instructor ratings, custom fields, aircraft, others fly it, club, rental, places, not airports, data sources, skip">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="first-time-setup" id="first-time-setup"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>Set up a logbook for the first time</h1>
+
+<p>The first time you open a logbook, LogTen Assistant asks a few questions before it audits
+anything. The answers matter: without your instructor ratings, the names of places that aren’t
+airports, or which aircraft other pilots fly, the audit reports many things that aren’t really
+problems.</p>
+
+<p>The <strong>Logbook Setup</strong> sheet has five steps, shown across its top: Pilot, Custom
+Fields, Aircraft, Places and Data Sources. Click <strong>Continue</strong> to move through them, and
+<strong>Start Audit</strong> on the last one.</p>
+
+<figure class="screenshot">
+  <picture>
+    <source srcset="images/setup-aircraft-dark.webp" media="(prefers-color-scheme: dark)">
+    <img src="images/setup-aircraft.webp" width="510" height="435"
+      alt="The Aircraft step of Logbook Setup, listing each aircraft with its type, when it was last flown, and an Others Fly It checkbox.">
+  </picture>
+</figure>
+
+<h2>Pilot</h2>
+
+<p>Choose yourself from the <strong>Owner</strong> menu, which lists the people in your LogTen
+logbook. Then set your home time zone, certificate and ratings, or click <strong>Look Up…</strong>
+to fill them in from the FAA’s airmen records.</p>
+
+<p>Add your flight instructor ratings even if you rarely teach. An instructor logs time and landings
+differently from a pilot flying alone, and the audit checks instruction flights accordingly.</p>
+
+<h2>Custom Fields</h2>
+
+<p>Some checks read fields you created in LogTen, such as night full-stop landings or ATP
+cross-country time. LogTen Assistant suggests which of your fields plays each role, based on the
+names you gave them. Change any suggestion that’s wrong.</p>
+
+<h2>Aircraft</h2>
+
+<p>Select <strong>Others Fly It</strong> for each aircraft other pilots fly, such as a club, rental
+or shared aircraft. The audit then won’t report their flights, seen in ADS-B data, as missing from
+your logbook. Aircraft you haven’t flown in the last 12 months start out selected. Simulators and
+training devices aren’t listed.</p>
+
+<h2>Places</h2>
+
+<p>This step lists places in your logbook that don’t match an FAA airport, such as a private strip,
+a ranch or a lake. Selected places are treated as “not an airport”, so they aren’t reported as
+unknown airports. Names that can’t be airport identifiers start out selected. Once you download the
+FAA’s airport data, more places may appear here.</p>
+
+<h2>Data Sources</h2>
+
+<p>Everything in this step is optional. You can add your FlySto API token, download the FAA’s
+airport and approach data, and sync FlySto. You can do the same later on the Data Sources page; see
+<a href="data-sources.html">Compare your logbook with flight data</a>.</p>
+
+<h2>Skip setup</h2>
+
+<p>If you’d rather start right away, click <strong>Skip Setup…</strong>, then <strong>Skip
+Setup</strong> to confirm. The audit then runs with LogTen Assistant’s suggestions as they are, which
+may report findings that don’t apply to you. Setup doesn’t appear again for this logbook, but every
+answer can be changed later: choose <strong>Audit</strong> &#9656; <strong>Logbook Settings…</strong>
+(<kbd>Option-Command-Comma</kbd>).</p>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="logbook-settings.html">Change logbook settings</a></li>
+    <li><a href="data-sources.html">Compare your logbook with flight data</a></li>
+    <li><a href="flysto.html">Sync flights from FlySto</a></li>
+  </ul>
+</div>
+
+</body>
+</html>

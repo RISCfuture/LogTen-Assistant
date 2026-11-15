@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LogTen Assistant: cross-check your LogTen logbook on the Mac</title>
+    <meta name="description" content="LogTen Assistant checks every entry in your LogTen logbook against the rest of the logbook, your smart groups, and what the airplane recorded, then makes the fixes you approve through LogTen." />
+    <link rel="canonical" href="https://riscfuture.github.io/LogTen-Assistant/" />
+    <meta name="author" content="Tim Morgan" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#edf1f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121a22" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href="assets/fonts/b612-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/atkinson-next-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LogTen Assistant" />
+    <meta property="og:url" content="https://riscfuture.github.io/LogTen-Assistant/" />
+    <meta property="og:title" content="LogTen Assistant: cross-check your LogTen logbook" />
+    <meta property="og:description" content="A Mac app that checks your LogTen logbook against itself and against what the airplane recorded, then makes the fixes you approve." />
+    <meta property="og:image" content="https://riscfuture.github.io/LogTen-Assistant/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LogTen Assistant: cross-check your LogTen logbook" />
+    <meta name="twitter:description" content="A Mac app that checks your LogTen logbook against itself and against what the airplane recorded, then makes the fixes you approve." />
+    <meta name="twitter:image" content="https://riscfuture.github.io/LogTen-Assistant/assets/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "LogTen Assistant",
+        "url": "https://riscfuture.github.io/LogTen-Assistant/",
+        "description": "A Mac app that checks a LogTen pilot logbook against itself, its smart groups, and what the aircraft recorded, then applies the fixes you approve.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 27 or later",
+        "softwareRequirements": "macOS 27 or later; LogTen installed",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Tim Morgan", "url": "https://github.com/RISCfuture" },
+        "downloadUrl": "https://github.com/RISCfuture/LogTen-Assistant/releases/latest"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="./">
+          <img src="assets/icon.png" width="30" height="30" alt="" />
+          <span>LogTen Assistant</span>
+        </a>
+        <nav class="site-nav" aria-label="Sections">
+          <a href="#how">How it works</a>
+          <a href="#checks">What it checks</a>
+          <a href="#safety">Safety</a>
+          <a href="#download">Download</a>
+          <a href="#faq">Questions</a>
+        </nav>
+        <a class="btn btn-primary btn-sm" href="https://github.com/RISCfuture/LogTen-Assistant/releases/latest">Download</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <h1>Cross-check your logbook.</h1>
+              <p class="lede">
+                LogTen Assistant checks every entry in your LogTen logbook against the rest of the
+                logbook, your smart groups, and what the airplane actually recorded. Approve the fixes
+                you agree with, and it makes them through LogTen.
+              </p>
+              <div class="cta-row">
+                <a class="btn btn-primary" href="https://github.com/RISCfuture/LogTen-Assistant/releases/latest">Download for Mac</a>
+                <a class="btn" href="#how">See how it works</a>
+              </div>
+              <p class="fine">
+                Free and open source. Requires macOS 27 and LogTen on the same Mac. An independent app,
+                not made by Coradine.
+              </p>
+            </div>
+
+            <figure class="crosscheck" role="img"
+              aria-label="An example finding. A flight on March 9, 2026 in N4321K from KMRY to KSQL was logged as 1.1 hours, but FlySto recorded 0.9. The 0.2-hour difference falls in the amber band of a dial, so the finding is Questionable, and the proposed fix is to use FlySto’s time.">
+              <div class="cc-entry">
+                <strong>Mar 9, 2026</strong>
+                <span>N4321K C172</span>
+                <span>KMRY → KSQL</span>
+              </div>
+              <div class="cc-readouts">
+                <div>
+                  <span class="cc-label">Logged in LogTen</span>
+                  <span class="cc-value">1.1<small>hr</small></span>
+                </div>
+                <div>
+                  <span class="cc-label">Recorded by FlySto</span>
+                  <span class="cc-value">0.9<small>hr</small></span>
+                </div>
+              </div>
+              <svg class="cc-gauge" viewBox="-8 0 316 172" aria-hidden="true">
+                <g fill="none" stroke-width="14">
+                  <path d="M30 150 A120 120 0 0 1 52.9 79.5" stroke="var(--green)" />
+                  <path d="M52.9 79.5 A120 120 0 0 1 187.1 35.9" stroke="var(--amber)" />
+                  <path d="M187.1 35.9 A120 120 0 0 1 270 150" stroke="var(--red)" />
+                </g>
+                <g class="tick">
+                  <line x1="58" y1="150" x2="46" y2="150" />
+                  <line x1="75.6" y1="95.9" x2="65.9" y2="88.8" />
+                  <line x1="121.6" y1="62.5" x2="117.9" y2="51.1" />
+                  <line x1="178.4" y1="62.5" x2="182.1" y2="51.1" />
+                  <line x1="224.4" y1="95.9" x2="234.1" y2="88.8" />
+                  <line x1="242" y1="150" x2="254" y2="150" />
+                </g>
+                <g text-anchor="middle">
+                  <text x="30" y="170">0</text>
+                  <text x="36" y="70">0.1</text>
+                  <text x="106" y="20">0.2</text>
+                  <text x="194" y="20">0.3</text>
+                  <text x="264" y="70">0.4</text>
+                  <text x="270" y="170">0.5</text>
+                  <text x="150" y="170">hours apart</text>
+                </g>
+                <g class="needle">
+                  <path d="M150 145 L56 150 L150 155 Z" fill="var(--on-panel)" />
+                </g>
+                <circle cx="150" cy="150" r="9" fill="var(--dial)" />
+              </svg>
+              <p class="cc-finding">
+                <span class="sev sev-amber">Questionable</span>
+                Total time is 0.2 hours longer than the flight the airplane recorded.
+              </p>
+              <p class="cc-fix">Proposed fix: Use FlySto’s Time, <span>1.1 → 0.9</span></p>
+            </figure>
+          </div>
+
+          <figure class="shot hero-shot">
+            <picture>
+              <source srcset="assets/screenshots/window-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img src="assets/screenshots/window.webp" width="1100" height="700"
+                alt="The LogTen Assistant window. The sidebar lists the Audit &amp; Fix pages and the currency rules, the middle lists findings, and the inspector explains a Seat Time discrepancy with a proposed correction." />
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap trio">
+          <div>
+            <h3>It reads a copy</h3>
+            <p>LogTen Assistant never opens the logbook LogTen is using. It audits a fresh copy, so
+              you can keep LogTen open and keep logging.</p>
+          </div>
+          <div>
+            <h3>It checks against the airplane</h3>
+            <p>Avionics data logs from FlySto and public ADS-B traces show what the aircraft really
+              did: times, landings, airports and approaches.</p>
+          </div>
+          <div>
+            <h3>It fixes through LogTen</h3>
+            <p>Approved fixes go in through LogTen’s own import, after a backup, starting with a
+              single flight.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>How it works</h2>
+            <p>You decide what changes. LogTen Assistant does the checking and the typing.</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Audit</h3>
+              <p>Open your logbook and answer a few questions about you and your aircraft. LogTen
+                Assistant sorts what it finds into discrepancies, questionable entries and
+                suggestions.</p>
+            </li>
+            <li>
+              <h3>Review</h3>
+              <p>Each finding shows its evidence and a proposed fix. Mark it for correction, keep it
+                as logged, or set it aside. Your decisions carry over to the next audit.</p>
+            </li>
+            <li>
+              <h3>Apply</h3>
+              <p>Back up, look over every change, and send the fixes to LogTen in batches. Each batch
+                is verified after LogTen imports it.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="checks">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>What it checks</h2>
+            <p>Four kinds of finding, and a currency report that never touches your logbook.</p>
+          </div>
+          <div class="checks">
+            <ul class="check-list">
+              <li>
+                <h3>Logbook consistency</h3>
+                <p>Times that don’t add up, takeoffs, landings and approaches that don’t match,
+                  duplicate entries, crew and role times, simulator sessions, and airports checked
+                  against FAA data.</p>
+              </li>
+              <li>
+                <h3>Aircraft comparisons</h3>
+                <p>Times, takeoffs and landings, night time, airports, stops you didn’t log, distance
+                  and approaches, compared with what FlySto or ADS-B recorded.</p>
+              </li>
+              <li>
+                <h3>Unmatched activity</h3>
+                <p>Flights the airplane made that nothing in your logbook accounts for, and recorded
+                  flights that could belong to more than one entry.</p>
+              </li>
+              <li>
+                <h3>Smart groups</h3>
+                <p>Currency groups whose rules don’t match the requirement they track, such as a night
+                  group that doesn’t require full-stop landings.</p>
+              </li>
+            </ul>
+
+            <div class="placard">
+              <h3>Currency, flight by flight</h3>
+              <p>Violations lists each flight that broke a part 61 currency rule, and says what each
+                rule can’t see in a logbook.</p>
+              <table>
+                <tr><td>Flight review</td><td>61.56(c)</td></tr>
+                <tr><td>Passenger currency</td><td>61.57(a)</td></tr>
+                <tr><td>Night passenger currency</td><td>61.57(b)</td></tr>
+                <tr><td>IFR currency</td><td>61.57(c)</td></tr>
+                <tr><td>Proficiency check</td><td>61.58(a)(1)</td></tr>
+                <tr><td>Proficiency check in type</td><td>61.58(a)(2)</td></tr>
+                <tr><td>NVG and NVG passenger currency</td><td>61.57(f)</td></tr>
+                <tr><td>Instruction limit</td><td>61.195(a)</td></tr>
+                <tr><td>Instructor time in type</td><td>61.195(f)</td></tr>
+                <tr><td>SIC currency</td><td>61.55(b)</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Fits the way you log</h2>
+          </div>
+          <div class="notes">
+            <div>
+              <h3>Your fields, your rules</h3>
+              <p>Tell it which of your custom fields hold night full stops or safety pilots, turn off
+                checks that don’t suit you, and add rules of your own.</p>
+            </div>
+            <div>
+              <h3>Instructors and shared aircraft</h3>
+              <p>Instructor ratings change how instruction flights are checked. Club and rental
+                aircraft can skip other pilots’ flights in ADS-B data.</p>
+            </div>
+            <div>
+              <h3>Flight data you choose</h3>
+              <p>Sync FlySto with an API token or a CSV export, download ADS-B traces for the days you
+                flew, and keep the FAA’s airport and approach data current.</p>
+            </div>
+            <div>
+              <h3>Review from the keyboard</h3>
+              <p>Mark for correction with <code>⌘↩</code>, keep as logged with <code>⌘⌫</code>, move
+                to the next finding with <code>⌘]</code>, and undo with <code>⌘Z</code>.</p>
+            </div>
+            <div>
+              <h3>Shortcuts and Siri</h3>
+              <p>Run an audit, count currency violations or open a recent logbook from the Shortcuts
+                app, or just ask Siri.</p>
+            </div>
+            <div>
+              <h3>Help that knows the app</h3>
+              <p>A full guide, with screenshots, is built in. Choose Help, then LogTen Assistant
+                Help.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band-panel" id="safety">
+        <div class="wrap checklist-grid">
+          <div class="section-head">
+            <h2>Your logbook stays yours.</h2>
+            <p>Auditing never writes anything. Applying fixes runs through a checklist you can’t
+              skip, and nothing about your logbook leaves your Mac. See
+              <a href="privacy.html">what the app sends</a>.</p>
+          </div>
+          <div class="checklist">
+            <h3>Before anything changes</h3>
+            <ul>
+              <li>Live logbook<span class="response">READ A COPY</span></li>
+              <li>Each fix<span class="response">RECHECKED</span></li>
+              <li>Backup<span class="response">REQUIRED</span></li>
+              <li>First batch<span class="response">ONE FLIGHT</span></li>
+              <li>Every batch<span class="response">VERIFIED</span></li>
+              <li>Mistakes<span class="response">REVERT BATCH</span></li>
+              <li>LogTen’s import<span class="response">CONFIRMS EACH</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="screenshots">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Inside the app</h2>
+          </div>
+          <div class="gallery">
+            <figure class="shot">
+              <picture>
+                <source srcset="assets/screenshots/violations-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img src="assets/screenshots/violations.webp" width="800" height="509" loading="lazy"
+                  alt="The Violations page, listing flights that broke a currency rule, with the inspector explaining a flight review and a night passenger currency violation." />
+              </picture>
+              <figcaption>Violations shows which flights broke which rule, with links to the
+                regulation.</figcaption>
+            </figure>
+            <figure class="shot">
+              <picture>
+                <source srcset="assets/screenshots/data-sources-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img src="assets/screenshots/data-sources.webp" width="800" height="509" loading="lazy"
+                  alt="The Data Sources page, with a coverage table for each aircraft and sections for FlySto, ADS-B and FAA airport data." />
+              </picture>
+              <figcaption>Data Sources shows how much of your flying has flight data to compare
+                against.</figcaption>
+            </figure>
+            <figure class="shot">
+              <picture>
+                <source srcset="assets/screenshots/apply-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img src="assets/screenshots/apply.webp" width="640" height="608" loading="lazy"
+                  alt="The Apply sheet’s Review step, listing one flight to change and its status, Ready." />
+              </picture>
+              <figcaption>Every change is listed before anything is sent to LogTen.</figcaption>
+            </figure>
+            <figure class="shot">
+              <picture>
+                <source srcset="assets/screenshots/rules-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img src="assets/screenshots/rules.webp" width="760" height="540" loading="lazy"
+                  alt="The Rules page of Logbook Settings, listing each currency regulation with a checkbox." />
+              </picture>
+              <figcaption>Turn off any check that doesn’t suit the way you log.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="flight-audit">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Already using Flight Audit?</h2>
+            <p>LogTen’s own Flight Audit checks your logbook against itself and helps you correct what
+              it finds. LogTen Assistant does that too, then checks your logbook against the airplane,
+              the FAA and the regulations.</p>
+          </div>
+          <div class="compare-wrap">
+            <table class="compare">
+              <thead>
+                <tr><th scope="col"><span class="visually-hidden">Check</span></th><th scope="col">Flight Audit in LogTen</th><th scope="col">LogTen Assistant</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Entries that disagree with each other</th><td>Yes</td><td>Yes</td></tr>
+                <tr><th scope="row">Compared with what the aircraft recorded</th><td>—</td><td>FlySto and ADS-B</td></tr>
+                <tr><th scope="row">Flights missing from your logbook</th><td>—</td><td>Yes</td></tr>
+                <tr><th scope="row">Airports, time zones and night against FAA data</th><td>—</td><td>Yes</td></tr>
+                <tr><th scope="row">Smart groups that don’t match the regulation</th><td>—</td><td>Yes</td></tr>
+                <tr><th scope="row">Currency violations, flight by flight</th><td>—</td><td>11 part 61 rules</td></tr>
+                <tr><th scope="row">How fixes are made</th><td>In LogTen, step by step</td><td>Through LogTen’s import, backed up, verified and reversible</td></tr>
+                <tr><th scope="row">Where and what it costs</th><td>In LogTen, for Pro subscribers</td><td>Free, on your Mac</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine compare-note">A dash means Coradine doesn’t describe Flight Audit doing this, as
+            of LogTen 2026.5.1. They work well together: fix the simple mistakes in Flight Audit, then
+            run LogTen Assistant for the rest.</p>
+        </div>
+      </section>
+
+      <section class="section" id="download">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Get LogTen Assistant</h2>
+            <p>Free and open source under the MIT license. Requires macOS 27 or later, with LogTen
+              installed on the same Mac.</p>
+          </div>
+          <ul class="install">
+            <li>
+              <div>
+                <h3>Direct download</h3>
+                <p>Signed and notarized, and it tells you when a new version is out.</p>
+              </div>
+              <a class="btn btn-primary" href="https://github.com/RISCfuture/LogTen-Assistant/releases/latest">Download the latest release</a>
+            </li>
+            <li>
+              <div>
+                <h3>Homebrew</h3>
+                <p>The same app, installed and updated from Terminal.</p>
+              </div>
+              <pre><code>brew install --cask riscfuture/tap/logten-assistant</code></pre>
+            </li>
+            <li>
+              <div>
+                <h3>Source code</h3>
+                <p>Read it, report a problem, or build it yourself.</p>
+              </div>
+              <a class="btn" href="https://github.com/RISCfuture/LogTen-Assistant">View on GitHub</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="wrap">
+          <div class="faq">
+          <h2>Questions</h2>
+
+          <h3>Is this made by Coradine?</h3>
+          <p>No. LogTen Assistant is an independent, open-source app. It isn’t made, endorsed or
+            supported by Coradine Aviation Systems. For help with LogTen itself, contact
+            Coradine.</p>
+
+          <h3>Will it change my logbook without asking?</h3>
+          <p>No. It audits a copy of your logbook. It changes the logbook only when you apply fixes
+            you approved, after a backup, through LogTen’s own import, and LogTen asks you to confirm
+            each one. If you’d rather inspect the fixes first, Settings can record them to files instead of sending.</p>
+
+          <h3>Do I need FlySto or ADS-B data?</h3>
+          <p>No. Consistency, smart group and currency checks work from your logbook alone. Flight
+            data adds the comparisons with what the airplane recorded, and the Data Sources page
+            shows how much of your flying it covers.</p>
+
+          <h3>What about LogTen on my iPhone or iPad?</h3>
+          <p>LogTen Assistant runs on the Mac and reads the logbook LogTen keeps there. Fixes you
+            apply reach your other devices through LogTen’s own sync.</p>
+
+          <h3>Does it tell me whether I was legal to fly?</h3>
+          <p>No. It helps you review your own records, and each currency rule says what it can’t see
+            in a logbook. The regulations, and your instructor, have the final word.</p>
+
+          <h3>What does it send over the internet?</h3>
+          <p>Your logbook is never uploaded. The app contacts FlySto, adsb.lol and the FAA only for
+            the data you ask for, GitHub to check for updates, and Sentry when it crashes, if you agree to crash reports. The
+            <a href="privacy.html">privacy policy</a> lists all of it.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-links">
+          <a href="https://github.com/RISCfuture/LogTen-Assistant/releases/latest">Download</a>
+          <a href="https://github.com/RISCfuture/LogTen-Assistant">Source</a>
+          <a href="https://github.com/RISCfuture/LogTen-Assistant/issues">Report a problem</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy</a>
+        </p>
+        <p class="disclaimer">LogTen Assistant is an independent app. It isn’t affiliated with,
+          endorsed by or supported by Coradine Aviation Systems. LogTen is a trademark of
+          Coradine.</p>
+        <p>© 2026 Tim Morgan</p>
+      </div>
+    </footer>
+  </body>
+</html>

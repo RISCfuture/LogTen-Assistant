@@ -1,0 +1,27 @@
+# yamllint configuration.
+extends: default
+
+rules:
+  # GitHub Actions' top-level `on:` key is misread as a boolean by the truthy
+  # rule — a genuine false positive. Still flag bare yes/no/on/off values.
+  truthy:
+    check-keys: false
+  # We don't use explicit `---` document markers; requiring them is pure
+  # ceremony for our single-document files.
+  document-start: disable
+  # 80 columns is too tight for CI run-commands and URLs; warn past 120.
+  line-length:
+    max: 120
+    level: warning
+  # Repeated `<<:` merge keys are silently last-wins in many parsers.
+  key-duplicates:
+    forbid-duplicated-merge-keys: true
+
+ignore: |
+  node_modules/
+  .build/
+  vendor/
+  Pods/
+  **/RemoteConfigCache/**
+  *.lock
+  pnpm-lock.yaml

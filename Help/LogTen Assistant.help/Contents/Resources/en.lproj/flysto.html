@@ -1,0 +1,80 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sync flights from FlySto</title>
+  <meta name="AppleTitle" content="Sync flights from FlySto">
+  <meta name="description" content="Connect LogTen Assistant to FlySto with an API token, sync your flights, import a FlySto CSV export, or upload data logs.">
+  <meta name="keywords" content="flysto, api token, sync, sync now, import, csv, export, web archive, upload, data logs, avionics, keychain">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="flysto" id="flysto"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>Sync flights from FlySto</h1>
+
+<p>FlySto turns the data logs your avionics record into flights, with times, tracks and approaches.
+LogTen Assistant compares those flights with your logbook. You can connect with an API token, or
+bring in a CSV export without one.</p>
+
+<h2>Connect to FlySto</h2>
+
+<ol>
+  <li>Choose <strong>LogTen Assistant</strong> &#9656; <strong>Settings</strong>, then click
+    <strong>Accounts</strong>.</li>
+  <li>Double-click <strong>FlySto</strong>.</li>
+  <li>Click <strong>Open FlySto Account Settings</strong>, sign in to FlySto, and create an API
+    token.</li>
+  <li>Paste the token into <strong>API Token</strong>, click <strong>Test Connection</strong>, then
+    click <strong>Save</strong>.</li>
+</ol>
+
+<p>The token is kept in your keychain and sent only to FlySto.</p>
+
+<h2>Sync your flights</h2>
+
+<p>Click <strong>Sync FlySto</strong> in the toolbar, or choose <strong>Audit</strong> &#9656;
+<strong>Sync FlySto</strong> (<kbd>Shift-Command-R</kbd>). LogTen Assistant fetches the flights added
+since the last sync, then audits your logbook again. The Data Sources page shows how many FlySto
+records you have and when you last synced.</p>
+
+<h2>Import a FlySto export instead</h2>
+
+<p>You don’t need an API token to use FlySto data:</p>
+
+<ol>
+  <li>In FlySto, export your flight list as a CSV file.</li>
+  <li>In LogTen Assistant, choose <strong>File</strong> &#9656; <strong>Import FlySto
+    Export…</strong> and choose the CSV file. You can also drag the file onto the logbook
+    window.</li>
+</ol>
+
+<p class="tip">If you also save FlySto’s flight list in Safari as a web archive (choose
+<strong>File</strong> &#9656; <strong>Save As</strong> and choose Web Archive), import it along with
+the CSV file. LogTen Assistant can then link each flight to its page on FlySto.</p>
+
+<h2>Upload data logs to FlySto</h2>
+
+<p>If your data logs aren’t in FlySto yet, you can send them from here:</p>
+
+<ol>
+  <li>Choose <strong>Audit</strong> &#9656; <strong>Upload Data Logs to FlySto…</strong>, or click
+    <strong>Upload…</strong> on the Data Sources page.</li>
+  <li>Click <strong>Choose Logs…</strong> and choose the files your avionics recorded.</li>
+  <li>When the upload finishes, click <strong>Sync FlySto</strong> to bring the processed flights
+    back.</li>
+</ol>
+
+<p>FlySto can take a little while to process new logs. If a log says it’s still processing, sync
+again later.</p>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="data-sources.html">Compare your logbook with flight data</a></li>
+    <li><a href="privacy-and-data.html">What LogTen Assistant sends, and what stays on your Mac</a></li>
+  </ul>
+</div>
+
+</body>
+</html>

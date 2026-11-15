@@ -1,0 +1,100 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Find flights that break currency rules</title>
+  <meta name="AppleTitle" content="Find flights that break currency rules">
+  <meta name="description" content="Violations lists the flights that break the pilot currency rules of 14 CFR part 61, such as flight review, passenger, night and IFR currency.">
+  <meta name="keywords" content="violations, currency, regulations, part 61, flight review, passenger currency, night currency, ifr currency, instrument currency, proficiency check, nvg, instruction limit, instructor, sic, not checked, currency events">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="violations" id="violations"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>Find flights that break currency rules</h1>
+
+<p><strong>Violations</strong> lists the flights in your logbook that break a pilot currency rule of
+14 CFR part 61, such as flying passengers at night without three night landings in the preceding 90
+days. It’s a report only: unlike Audit &amp; Fix, it never proposes a change to your logbook.</p>
+
+<figure class="screenshot">
+  <picture>
+    <source srcset="images/violations-dark.webp" media="(prefers-color-scheme: dark)">
+    <img src="images/violations.webp" width="700" height="446"
+      alt="The All Violations page, listing four flights with the rules each one broke. The inspector explains the selected flight’s Flight Review and Night Passenger Currency violations, with links to the regulations.">
+  </picture>
+</figure>
+
+<h2>See the violations</h2>
+
+<p>Click <strong>All Violations</strong> in the sidebar to see every flight that broke a rule, or
+click a rule beneath it to see only that rule’s flights. The number beside each rule counts its
+violations.</p>
+
+<p>Select a flight to see in the inspector which requirement it missed, with a link to the
+regulation. To learn what a rule checks and what it can’t see in your logbook, select it in the
+sidebar and read the note above the list.</p>
+
+<p>The inspector’s <strong>Links</strong> section shows the flight in LogTen, on FlySto and on
+adsb.lol. See <a href="reviewing-findings.html">Review findings</a> for what each link
+does.</p>
+
+<p>The rules are:</p>
+
+<table>
+  <tr><th>Rule</th><th>Regulation</th></tr>
+  <tr><td>Flight Review</td><td>14 CFR 61.56(c)</td></tr>
+  <tr><td>Passenger Currency</td><td>14 CFR 61.57(a)</td></tr>
+  <tr><td>Night Passenger Currency</td><td>14 CFR 61.57(b)</td></tr>
+  <tr><td>IFR Currency</td><td>14 CFR 61.57(c)</td></tr>
+  <tr><td>Proficiency Check</td><td>14 CFR 61.58(a)(1)</td></tr>
+  <tr><td>Proficiency Check in Type</td><td>14 CFR 61.58(a)(2)</td></tr>
+  <tr><td>NVG Currency</td><td>14 CFR 61.57(f)</td></tr>
+  <tr><td>NVG Passenger Currency</td><td>14 CFR 61.57(f)</td></tr>
+  <tr><td>Instruction Limit</td><td>14 CFR 61.195(a)</td></tr>
+  <tr><td>Instructor Time in Type</td><td>14 CFR 61.195(f)</td></tr>
+  <tr><td>SIC Currency</td><td>14 CFR 61.55(b)</td></tr>
+</table>
+
+<h2>If a rule says “Not Checked”</h2>
+
+<p>A rule doesn’t run when it can’t apply to you or doesn’t have what it needs. For example:</p>
+
+<ul>
+  <li>You turned the rule off.</li>
+  <li>The rule is for flight instructors or instrument-rated pilots, and your pilot profile doesn’t
+    show those ratings.</li>
+  <li><strong>Ignore instruction activity</strong> is on in Logbook Settings.</li>
+  <li>The rule needs one of your custom fields, and you haven’t said which one.</li>
+</ul>
+
+<p>The page explains why, and its button, such as <strong>Edit Pilot Profile…</strong> or
+<strong>Map Fields…</strong>, takes you to the setting that lets the rule run. You can also
+Control-click the rule in the sidebar. Above the list, a link such as “2 rules not checked” shows how
+many rules didn’t run.</p>
+
+<h2>Make the report accurate</h2>
+
+<p>The report is only as good as your pilot profile. In Logbook Settings, set your certificate,
+ratings and home time zone. If something that keeps you current isn’t in this logbook, such as a
+flight review logged elsewhere, add it under <strong>Rules</strong> &#9656; <strong>Currency
+Events</strong>. See <a href="logbook-settings.html">Change logbook settings</a>.</p>
+
+<p>For IFR currency, every approach you logged counts except visual and contact approaches. LogTen
+Assistant assumes you flew them in actual or simulated instrument conditions, as 14 CFR 61.57(c)
+requires. An approach logged without a type is counted, and Audit &amp; Fix reports it as
+<strong>Approach Type Missing</strong> so you can fill in the type.</p>
+
+<p class="note">LogTen Assistant helps you review your own records. It doesn’t decide whether you
+were legal to fly.</p>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="logbook-settings.html">Change logbook settings</a></li>
+    <li><a href="audit-and-fix.html">Find problems with Audit &amp; Fix</a></li>
+  </ul>
+</div>
+
+</body>
+</html>
