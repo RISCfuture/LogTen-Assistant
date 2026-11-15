@@ -1,0 +1,76 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Set up a logbook for the first time</title>
+  <meta name="AppleTitle" content="Set up a logbook for the first time">
+  <meta name="description" content="Logbook Setup: the pilot profile, custom fields, aircraft, places and data sources the app asks about before it audits a logbook for the first time.">
+  <meta name="keywords" content="setup, first time, first run, logbook setup, pilot, instructor ratings, custom fields, aircraft, places, not airports, data sources, skip">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="first-time-setup" id="first-time-setup"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>Set up a logbook for the first time</h1>
+
+<p>A logbook with no saved settings can’t be audited well. Without your instructor ratings, the names
+of places that aren’t airports, or which aircraft you share with others, the audit reports many
+findings that aren’t problems. So the first time you open a logbook, the <strong>Logbook Setup</strong>
+sheet asks about them before the audit starts.</p>
+
+<p>The sheet shows the five steps in a row under its title: 1. Pilot, 2. Custom Fields, 3.
+Aircraft, 4. Places and 5. Data Sources, with the current step in bold. Work through them with
+<strong>Continue</strong> and <strong>Back</strong>, then click <strong>Start Audit</strong>.</p>
+
+<p><strong>Skip Setup…</strong> asks you to confirm first. If you skip, the audit uses default
+settings: no instructor ratings or certificate details, no places marked as not airports, and
+ADS-B activity in every aircraft treated as yours, so it can report many findings that don’t apply.
+Click <strong>Skip Setup</strong> to save the app’s suggestions as they are and start the audit, or
+<strong>Cancel</strong> to go back to the sheet. Either way the sheet doesn’t return; change
+anything later in <strong>Audit ▸ Logbook Settings</strong> (Option-Command-Comma).</p>
+
+<h2>Pilot</h2>
+
+<p>Choose which person in LogTen is you, and set your certificate and ratings. <strong>Flight
+Instructor Ratings</strong> matter most: they change how instruction flights are checked, because an
+instructor may log time and landings differently from a pilot flying alone. <strong>Look Up…</strong>
+fills in your certificate and ratings from the FAA’s airmen database.</p>
+
+<h2>Custom Fields</h2>
+
+<p>Confirm which of your LogTen fields plays each role, such as ATP cross-country or night full
+stops. The app matches them by the titles you gave the fields and you can change any choice.</p>
+
+<h2>Aircraft</h2>
+
+<p>The list shows your aircraft, the most recently flown first, with the date of each one’s last
+entry. Simulators and training devices aren’t listed. Check <strong>Others Fly It</strong> for each
+aircraft that other pilots fly, such as a club, rental or shared aircraft. The audit then doesn’t
+report their flights in ADS-B data as missing from your logbook. Aircraft that you haven’t logged in
+the last twelve months start checked; uncheck any that are only yours. The other aircraft settings
+are in <strong>Logbook Settings</strong>.</p>
+
+<h2>Places</h2>
+
+<p>The app lists places in your logbook that it can’t match to an airport in the FAA’s data. Names
+that can’t be airport identifiers, such as a private ranch or a lake, start checked; checked places
+are treated as not airports. Until you download the FAA’s airport data, the list holds only those
+names; more places can appear once it is downloaded.</p>
+
+<h2>Data Sources</h2>
+
+<p>Everything here is optional. Set up a FlySto API token, download the FAA’s airport and approach
+data, and sync FlySto. You can do the same later from the Data Sources page; anything you skip is
+noted in the audit.</p>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="logbook-settings.html">Change the settings for one logbook</a></li>
+    <li><a href="data-sources.html">Where the evidence comes from</a></li>
+    <li><a href="flysto.html">Sync flights from FlySto</a></li>
+  </ul>
+</div>
+
+</body>
+</html>
