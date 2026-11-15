@@ -1,0 +1,90 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Change LogTen Assistant settings</title>
+  <meta name="AppleTitle" content="Change LogTen Assistant settings">
+  <meta name="description" content="LogTen Assistant settings that apply to every logbook: accounts, ADS-B downloads, FAA data, track detection, updates and advanced options.">
+  <meta name="keywords" content="settings, preferences, accounts, flysto, opensky, keychain, data, ads-b downloads, keep up to, nasr, track detection, speeds, timing, updates, advanced, when applying fixes, record, send, disposable logbook, show finding ids">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="app-settings" id="app-settings"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>Change LogTen Assistant settings</h1>
+
+<p>These settings apply to every logbook. To change them, choose <strong>LogTen Assistant</strong>
+&#9656; <strong>Settings</strong> (<kbd>Command-Comma</kbd>), then click a button at the top of the
+window. Settings that belong to one logbook are elsewhere; see <a href="logbook-settings.html">Change
+logbook settings</a>.</p>
+
+<figure class="screenshot">
+  <picture>
+    <source srcset="images/app-settings-dark.webp" media="(prefers-color-scheme: dark)">
+    <img src="images/app-settings.webp" width="460" height="321"
+      alt="The Accounts pane of LogTen Assistant settings, listing FlySto and OpenSky Network with their status.">
+  </picture>
+</figure>
+
+<h2>Accounts</h2>
+
+<p>Your sign-in details for FlySto and the OpenSky Network. The <strong>Status</strong> column shows
+whether each is <strong>Connected</strong>, <strong>Saved in Keychain</strong> or <strong>Not set
+up</strong>. To add or change one, double-click it, enter the details, click <strong>Test
+Connection</strong>, then click <strong>Save</strong>. See <a href="flysto.html">Sync flights from
+FlySto</a>.</p>
+
+<h2>Data</h2>
+
+<table class="options">
+  <tr><th>Option</th><th>Description</th></tr>
+  <tr><td>Location</td><td>Where downloaded ADS-B traces are kept. Click <strong>Show in
+    Finder</strong> to see them.</td></tr>
+  <tr><td>Keep up to</td><td>The most space ADS-B traces can take on your Mac.</td></tr>
+  <tr><td>Update NASR data automatically</td><td>Download the FAA’s new airport data on its own
+    when an edition is published, every 28 days.</td></tr>
+</table>
+
+<h2>Track Detection</h2>
+
+<p>How LogTen Assistant reads a recorded track to find takeoffs, landings and stops: the
+<strong>Speeds</strong> at which the aircraft counts as airborne or on the ground, and the
+<strong>Timing</strong>, such as how long a speed must hold before a takeoff or landing counts. The
+defaults suit most light aircraft. Click <strong>Restore Defaults</strong> to undo your changes. You
+can also set different values for one aircraft in Logbook Settings.</p>
+
+<h2>Updates</h2>
+
+<p>How often LogTen Assistant checks for a new version, and whether to include prereleases. See
+<a href="updates.html">Keep LogTen Assistant up to date</a>.</p>
+
+<h2>Advanced</h2>
+
+<table class="options">
+  <tr><th>Option</th><th>Description</th></tr>
+  <tr><td>When applying fixes</td><td><strong>Record the import packages</strong> (the default) saves
+    fixes as files for you to inspect, without changing your logbook. <strong>Send them to
+    LogTen</strong> imports them into LogTen. See <a href="applying-fixes.html">Apply fixes to your
+    logbook</a>.</td></tr>
+  <tr><td>Show finding IDs</td><td>Adds each finding’s identifier to the inspector. Turn this on if
+    you’re asked for one when reporting a problem.</td></tr>
+</table>
+
+<h3>Turn on sending to LogTen</h3>
+
+<p><strong>Send them to LogTen</strong> is unavailable until you confirm that LogTen has a
+disposable copy of your logbook open, one you can afford to lose. Only do this with such a copy
+open. To confirm, enter this command in Terminal, then quit and reopen LogTen Assistant:</p>
+
+<p><code>defaults write codes.tim.LogTenAssistant DisposableLogbookOpen -bool YES</code></p>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="logbook-settings.html">Change logbook settings</a></li>
+    <li><a href="applying-fixes.html">Apply fixes to your logbook</a></li>
+  </ul>
+</div>
+
+</body>
+</html>

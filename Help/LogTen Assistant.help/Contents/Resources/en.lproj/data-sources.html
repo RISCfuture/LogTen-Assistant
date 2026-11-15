@@ -1,0 +1,69 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Compare your logbook with flight data</title>
+  <meta name="AppleTitle" content="Compare your logbook with flight data">
+  <meta name="description" content="The Data Sources page: FlySto, ADS-B and FAA airport data, how much of your flying they cover, and keeping them up to date.">
+  <meta name="keywords" content="data sources, evidence, coverage, flysto, ads-b, adsb, airport data, nasr, cifp, sync, stop, out of date, update">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="data-sources" id="data-sources"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>Compare your logbook with flight data</h1>
+
+<p>Your logbook says what you remember. Your avionics and ADS-B record what the aircraft actually
+did. When LogTen Assistant has that flight data, it can check your times, landings, airports and
+approaches against it.</p>
+
+<p>The <strong>Data Sources</strong> page, at the top of the sidebar, shows where flight data comes
+from and how much of your flying it covers.</p>
+
+<figure class="screenshot">
+  <picture>
+    <source srcset="images/data-sources-dark.webp" media="(prefers-color-scheme: dark)">
+    <img src="images/data-sources.webp" width="700" height="446"
+      alt="The Data Sources page, with a Coverage table of aircraft and their flights, then FlySto, ADS-B and Airport Data sections with Sync Now, Import, Upload and Fetch buttons.">
+  </picture>
+</figure>
+
+<h2>Where flight data comes from</h2>
+
+<ul>
+  <li><strong>FlySto</strong> reads the data logs your avionics record, such as a Garmin G1000’s
+    flight data logs. See <a href="flysto.html">Sync flights from FlySto</a>.</li>
+  <li><strong>ADS-B</strong> traces come from adsb.lol, a free public archive of what aircraft
+    broadcast. See <a href="adsb-data.html">Download ADS-B traces</a>.</li>
+  <li><strong>Airport Data</strong> is the FAA’s airport and approach data, used to check airports,
+    approaches and night time. See <a href="faa-data.html">Update FAA airport and approach
+    data</a>.</li>
+</ul>
+
+<h2>Check your coverage</h2>
+
+<p>The <strong>Coverage</strong> table lists each aircraft you’ve flown, how many flights you logged
+in it, and how many of those have FlySto or ADS-B data. A flight without flight data can’t be
+compared, so it never shows up on the Aircraft Comparisons page. An empty Aircraft Comparisons page
+can mean there’s nothing to compare, not that everything matches.</p>
+
+<h2>Keep flight data current</h2>
+
+<p>When FlySto hasn’t synced in a while, or the FAA data is out of date, a note above the list
+offers to update it. Click <strong>Update</strong>, or <strong>Not Now</strong> to dismiss it.</p>
+
+<p>Only one download or sync runs at a time, and its progress appears at the top of the page. To
+stop it, click <strong>Stop</strong> or choose <strong>Audit</strong> &#9656; <strong>Stop</strong>
+(<kbd>Command-Period</kbd>).</p>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="flysto.html">Sync flights from FlySto</a></li>
+    <li><a href="adsb-data.html">Download ADS-B traces</a></li>
+    <li><a href="faa-data.html">Update FAA airport and approach data</a></li>
+  </ul>
+</div>
+
+</body>
+</html>

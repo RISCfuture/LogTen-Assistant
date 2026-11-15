@@ -1,0 +1,120 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Apply fixes to your logbook</title>
+  <meta name="AppleTitle" content="Apply fixes to your logbook">
+  <meta name="description" content="Apply approved fixes to a LogTen logbook: review each change, back up, and send the fixes in batches that are checked as they go.">
+  <meta name="keywords" content="apply, fixes, approved, corrections, review, back up, backup, logten backups, batch, first batch, stop after this batch, verified, verification failed, change by hand, copy new value, record, send, import, disposable logbook">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="applying-fixes" id="applying-fixes"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>Apply fixes to your logbook</h1>
+
+<p>When you’ve marked findings for correction, LogTen Assistant can make those changes for you. It
+does so through LogTen’s own import, the same way LogTen brings in flights from other sources, and
+it takes several precautions along the way: it checks every fix against your logbook as it is right
+now, has you back up first, starts with a single flight, and checks each batch after LogTen imports
+it.</p>
+
+<p class="note">An automated audit can be wrong. Look over every change before you apply it.</p>
+
+<h2>Start applying</h2>
+
+<p>The <strong>Approved</strong> page lists every fix you’ve marked for correction. When you’re
+ready, click <strong>Apply Fixes…</strong> in the toolbar, or choose <strong>Apply</strong> &#9656;
+<strong>Apply Fixes…</strong> (<kbd>Shift-Command-A</kbd>). The command is dimmed until you’ve
+approved at least one fix.</p>
+
+<p>The sheet that opens has three steps: Review, Back Up and Apply.</p>
+
+<h2>1. Review the changes</h2>
+
+<p>LogTen Assistant reads your logbook again and checks each fix against it, then lists the flights
+it will change. Click the disclosure triangle beside a flight to see each field’s old and new
+value.</p>
+
+<figure class="screenshot">
+  <picture>
+    <source srcset="images/apply-review-dark.webp" media="(prefers-color-scheme: dark)">
+    <img src="images/apply-review.webp" width="480" height="456"
+      alt="The Review step of the Apply sheet, listing one flight to change with its status, Ready.">
+  </picture>
+</figure>
+
+<p>The <strong>Status</strong> column shows whether each fix is <strong>Ready</strong>. A fix that
+says <strong>Can’t import</strong> is left out; point to it to see why, for example because the
+flight has changed in LogTen since the audit, or because it’s locked or signed.</p>
+
+<p>LogTen’s import can change only certain fields. A change it can’t make is listed as
+<strong>Change by hand</strong>, with the old and new value. Click the copy button beside it, then
+paste the new value into the flight in LogTen. To see only these, select <strong>Show only changes to
+make by hand</strong>.</p>
+
+<h2>2. Back up your logbook</h2>
+
+<p>Before anything changes, make a backup you can restore from. Making both kinds is safest:</p>
+
+<ul>
+  <li><strong>Copy the Logbook:</strong> Click <strong>Back Up Logbook</strong>, and LogTen
+    Assistant copies your whole logbook folder. To find the copies later, choose
+    <strong>Apply</strong> &#9656; <strong>Show Backups in Finder</strong>.</li>
+  <li><strong>Back Up in LogTen:</strong> In LogTen, choose <strong>View</strong> &#9656;
+    <strong>Backups</strong> and click <strong>+</strong>, then select <strong>I made a backup in
+    LogTen’s Backups view</strong>. LogTen’s own backups are the supported way to restore, because
+    LogTen syncs the restored logbook to your other devices.</li>
+</ul>
+
+<figure class="screenshot">
+  <picture>
+    <source srcset="images/apply-backup-dark.webp" media="(prefers-color-scheme: dark)">
+    <img src="images/apply-backup.webp" width="480" height="456"
+      alt="The Back Up step of the Apply sheet, with a Back Up Logbook button and a checkbox confirming a backup made in LogTen.">
+  </picture>
+</figure>
+
+<p><strong>Continue</strong> is dimmed until you’ve made at least one backup. If you’ve made only
+one, LogTen Assistant asks you to confirm before you go on.</p>
+
+<h2>3. Apply</h2>
+
+<p>The fixes go to LogTen in batches, and LogTen asks you to confirm each import. The first batch is
+a single flight, so if something goes wrong, it shows up before the rest are sent. Click
+<strong>Apply</strong> and the number of fixes to begin.</p>
+
+<p>After LogTen imports a batch, LogTen Assistant reads your logbook again and compares it with
+what the batch should have done. The batch is <strong>Verified</strong> if every change is there and
+nothing else changed; otherwise it says <strong>Verification Failed</strong>.</p>
+
+<p>To stop partway, click <strong>Stop After This Batch</strong>. Batches that weren’t applied stay
+on the Approved page for later. When all the batches are done, click <strong>Show Applied
+History</strong> to see the results.</p>
+
+<p class="note">LogTen’s Undo can’t take back an import. To undo a batch, revert it; see
+<a href="reverting-a-batch.html">Undo fixes you applied</a>.</p>
+
+<h2>Recording instead of sending</h2>
+
+<p>Until you choose otherwise, LogTen Assistant <em>records</em> the fixes instead of sending them.
+It saves each batch as an import file for you to inspect, and your logbook doesn’t change. In this
+mode, the last button reads <strong>Record</strong> and a number of packages, and your fixes stay
+approved, so nothing is lost by trying it.</p>
+
+<p>Sending fixes to LogTen is turned off for now, because LogTen’s import has been tested only on
+logbooks that could safely be thrown away. To send them anyway, open a disposable copy of your
+logbook in LogTen first, then see <a href="app-settings.html">Change LogTen Assistant
+settings</a>.</p>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="reviewing-findings.html">Review findings</a></li>
+    <li><a href="reverting-a-batch.html">Undo fixes you applied</a></li>
+    <li><a href="snapshots.html">How LogTen Assistant protects your logbook</a></li>
+  </ul>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Open Graph card source — LogTen Assistant</title>
+<!--
+  The source of assets/og.png. Open it at exactly 1200x630 and screenshot the viewport. It draws
+  the home page's hero: the headline beside the cross-check dial, with the needle at rest.
+-->
+<style>
+@font-face{font-family:"B612";src:url(fonts/b612-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"B612";src:url(fonts/b612-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(fonts/atkinson-next-var.woff2) format("woff2");font-weight:200 800}
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:630px;overflow:hidden;color:#e6edf3;
+  background:radial-gradient(110% 120% at 20% 0%,#2a3746 0%,#1e2833 55%,#161e27 100%);
+  font-family:"Atkinson Hyperlegible Next",sans-serif}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;height:100%;padding:64px 76px}
+.mark{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.mark img{width:52px;height:52px}
+.mark span{font-family:"B612";font-weight:700;font-size:30px;letter-spacing:-.01em}
+h1{font-family:"B612";font-weight:700;font-size:76px;line-height:1.04;letter-spacing:-.035em;margin:0 0 26px}
+p{margin:0;font-size:25px;line-height:1.45;color:#9fb0bf;max-width:24ch}
+svg{display:block;width:100%}
+svg text{fill:#9fb0bf;font:400 12px "B612"}
+</style>
+</head>
+<body>
+<div class="grid">
+  <div>
+    <div class="mark"><img src="icon.png" alt=""><span>LogTen Assistant</span></div>
+    <h1>Cross-check your logbook.</h1>
+    <p>Checks LogTen against what the airplane recorded, on your Mac.</p>
+  </div>
+  <svg viewBox="-8 0 316 172" aria-hidden="true">
+    <g fill="none" stroke-width="14">
+      <path d="M30 150 A120 120 0 0 1 52.9 79.5" stroke="#2e9e62"/>
+      <path d="M52.9 79.5 A120 120 0 0 1 187.1 35.9" stroke="#e3a12f"/>
+      <path d="M187.1 35.9 A120 120 0 0 1 270 150" stroke="#d2443a"/>
+    </g>
+    <g stroke="#e6edf3" stroke-width="2">
+      <line x1="58" y1="150" x2="46" y2="150"/>
+      <line x1="75.6" y1="95.9" x2="65.9" y2="88.8"/>
+      <line x1="121.6" y1="62.5" x2="117.9" y2="51.1"/>
+      <line x1="178.4" y1="62.5" x2="182.1" y2="51.1"/>
+      <line x1="224.4" y1="95.9" x2="234.1" y2="88.8"/>
+      <line x1="242" y1="150" x2="254" y2="150"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="30" y="170">0</text>
+      <text x="36" y="70">0.1</text>
+      <text x="106" y="20">0.2</text>
+      <text x="194" y="20">0.3</text>
+      <text x="264" y="70">0.4</text>
+      <text x="270" y="170">0.5</text>
+    </g>
+    <path d="M150 145 L56 150 L150 155 Z" fill="#e6edf3" transform="rotate(72 150 150)"/>
+    <circle cx="150" cy="150" r="9" fill="#2b9be8"/>
+  </svg>
+</div>
+</body>
+</html>
