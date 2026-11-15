@@ -1,0 +1,59 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How LogTen Assistant protects your logbook</title>
+  <meta name="AppleTitle" content="How LogTen Assistant protects your logbook">
+  <meta name="description" content="LogTen Assistant reads a copy of your logbook, never the logbook LogTen is using, and changes it only through LogTen's import when you apply fixes.">
+  <meta name="keywords" content="snapshot, copy, safe, safety, read only, live logbook, logten running, sync, backup, import, changed, integrity">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="snapshots" id="snapshots"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>How LogTen Assistant protects your logbook</h1>
+
+<p>LogTen Assistant is built so that auditing your logbook can’t damage it. You can keep LogTen
+open and keep logging while you use it.</p>
+
+<h2>It reads a copy</h2>
+
+<p>LogTen may save to your logbook at any moment, for example when it syncs with your iPhone or iPad.
+So LogTen Assistant never opens the logbook LogTen is using. Each time it audits, it makes a copy
+of the logbook, called a <strong>snapshot</strong>, and reads that instead:</p>
+
+<ul>
+  <li>It copies the logbook in a way that waits for LogTen to finish anything it’s saving.</li>
+  <li>If the logbook changed while it was being copied, it copies it again.</li>
+  <li>It checks that the copy is intact before reading it.</li>
+</ul>
+
+<p>Everything you see in LogTen Assistant, the findings, violations and flights, comes from the
+most recent snapshot.</p>
+
+<h2>When you change something in LogTen</h2>
+
+<p>If you edit your logbook in LogTen after an audit, the findings still show the logbook as it was.
+Choose <strong>Audit</strong> &#9656; <strong>Run Audit</strong> to catch up.</p>
+
+<p>You don’t need to worry about applying a stale fix, though. Before it applies anything, LogTen
+Assistant takes a fresh snapshot and checks each fix against it. A fix whose flight has changed in
+the meantime is left out.</p>
+
+<h2>It changes your logbook only when you say so</h2>
+
+<p>Auditing and reviewing never write anything. LogTen Assistant changes your logbook only when you
+apply fixes, only through LogTen’s own import, and only after you’ve made a backup. See
+<a href="applying-fixes.html">Apply fixes to your logbook</a>.</p>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="getting-started.html">Get started with LogTen Assistant</a></li>
+    <li><a href="applying-fixes.html">Apply fixes to your logbook</a></li>
+    <li><a href="privacy-and-data.html">What LogTen Assistant sends, and what stays on your Mac</a></li>
+  </ul>
+</div>
+
+</body>
+</html>

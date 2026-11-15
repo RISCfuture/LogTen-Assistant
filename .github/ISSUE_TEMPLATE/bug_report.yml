@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in LogTen Assistant doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: LogTen Assistant version
+      description: Shown in LogTen Assistant ▸ About LogTen Assistant.
+      placeholder: "1.0"
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      description: Shown in Apple menu ▸ About This Mac.
+      placeholder: "27.0"
+    validations:
+      required: true
+  - type: input
+    id: logten-version
+    attributes:
+      label: LogTen version
+      description: Shown in LogTen ▸ About LogTen.
+      placeholder: "8.0"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Anything else
+      description: Screenshots or error text. Please leave out personal details from your logbook.

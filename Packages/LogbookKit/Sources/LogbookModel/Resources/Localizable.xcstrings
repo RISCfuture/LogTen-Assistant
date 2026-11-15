@@ -1,0 +1,25 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Couldn’t assign the field." : {
+
+    },
+    "The field “%@” can’t hold “%@”." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The field “%1$@” can’t hold “%2$@”."
+          }
+        }
+      }
+    },
+    "This flight is locked in LogTen. Unlock it in LogTen to make changes." : {
+
+    },
+    "This flight is signed. Editing it in LogTen removes the signature, so it will need signing again." : {
+
+    }
+  },
+  "version" : "1.0"
+}

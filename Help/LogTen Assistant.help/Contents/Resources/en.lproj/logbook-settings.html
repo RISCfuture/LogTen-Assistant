@@ -1,0 +1,115 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Change logbook settings</title>
+  <meta name="AppleTitle" content="Change logbook settings">
+  <meta name="description" content="Logbook Settings: your pilot profile, custom fields, aircraft settings, and which rules the audit runs, for one logbook.">
+  <meta name="keywords" content="logbook settings, pilot, owner, time zone, certificate, ratings, instructor, type ratings, look up, faa airmen, custom fields, used by, aircraft, icao address, ifr capable, simulator credit, ignore unmatched ads-b, rules, built-in rules, custom rules, currency events, places, not airports, tolerances">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="logbook-settings" id="logbook-settings"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>Change logbook settings</h1>
+
+<p>Each logbook has its own settings: who you are, which of your custom fields mean what, details
+about your aircraft, and which checks the audit runs. To change them, open the logbook and choose
+<strong>Audit</strong> &#9656; <strong>Logbook Settings…</strong> (<kbd>Option-Command-Comma</kbd>).
+Click <strong>Done</strong> to keep your changes, or <strong>Cancel</strong> to discard them.</p>
+
+<figure class="screenshot">
+  <picture>
+    <source srcset="images/logbook-settings-dark.webp" media="(prefers-color-scheme: dark)">
+    <img src="images/logbook-settings.webp" width="550" height="391"
+      alt="The Pilot page of Logbook Settings, with the logbook’s owner, home time zone, the Ignore instruction activity switch, and the certificate.">
+  </picture>
+</figure>
+
+<h2>Pilot</h2>
+
+<ul>
+  <li><strong>Owner:</strong> Which person in your LogTen logbook is you.</li>
+  <li><strong>Home Time Zone:</strong> Used to work out dates and night time. Type the nearest city
+    and choose it from the list.</li>
+  <li><strong>Ignore instruction activity:</strong> Turn this on if you aren’t a flight instructor.
+    The audit then skips the instructor rules and the checks on flights where you were listed as an
+    instructor.</li>
+  <li><strong>Certificate</strong> and ratings: Your pilot certificate, category and class ratings,
+    instrument ratings and flight instructor ratings.</li>
+  <li><strong>Type Ratings:</strong> Enter each one as an ICAO type designator, such as
+    <code>SF50</code>, and press Return or type a comma after it.</li>
+</ul>
+
+<p>To fill in your certificate and ratings from the FAA’s records, click <strong>Look Up…</strong>,
+enter your last name (and your first name, if you like), and click <strong>Search</strong>. Select
+your record, then click <strong>Use Certificates</strong>. Pilots who asked the FAA to withhold their
+records from public release aren’t listed; if that’s you, set your certificate and ratings
+yourself.</p>
+
+<h2>Custom Fields</h2>
+
+<p>Some checks read values you keep in custom fields, such as night full-stop landings or the name
+of your safety pilot. Because you name custom fields yourself in LogTen, tell LogTen Assistant which
+field holds each value. For each value, choose your field from the <strong>LogTen Field</strong>
+menu, or <strong>Not Mapped</strong> if you don’t keep it.</p>
+
+<p>The <strong>Used By</strong> column lists the rules that read each value. A warning sign means
+those rules can’t run until you choose a field.</p>
+
+<h2>Aircraft</h2>
+
+<p>Double-click an aircraft, or select it and click <strong>Edit…</strong>. You can set:</p>
+
+<ul>
+  <li><strong>Other Registrations:</strong> Earlier or foreign registrations of the same
+    airframe.</li>
+  <li><strong>ICAO Address:</strong> The transponder code used to find the aircraft in ADS-B data.
+    For US aircraft it’s worked out from the N-number.</li>
+  <li><strong>IFR Capable</strong>, <strong>Type Rating</strong>, and whether the aircraft
+    <strong>Requires a 61.58 proficiency check</strong>.</li>
+  <li><strong>Ignore unmatched ADS-B activity:</strong> For a club, rental or shared aircraft, so
+    other pilots’ flights aren’t reported as missing from your logbook.</li>
+  <li><strong>Track Detection:</strong> Speeds and timings for this aircraft, if the defaults in
+    LogTen Assistant settings don’t suit it.</li>
+  <li><strong>Simulator Credit:</strong> For a simulator or training device, which currency
+    requirements its sessions count toward.</li>
+</ul>
+
+<h2>Rules</h2>
+
+<p>Choose a section on the left:</p>
+
+<figure class="screenshot">
+  <picture>
+    <source srcset="images/logbook-rules-dark.webp" media="(prefers-color-scheme: dark)">
+    <img src="images/logbook-rules.webp" width="550" height="391"
+      alt="The Rules page of Logbook Settings, showing the Built-In Rules list with each currency regulation selected.">
+  </picture>
+</figure>
+
+<ul>
+  <li><strong>Built-In Rules:</strong> The currency regulations and every Audit &amp; Fix check.
+    Deselect any you don’t want; they report nothing the next time the audit runs. Select
+    <strong>Show only rules that are off</strong> to find the ones you turned off.</li>
+  <li><strong>Custom Rules:</strong> Checks of your own that compare one field of each flight with
+    another, for example that one time must not exceed another. Click <strong>+</strong> to add one,
+    then choose its fields and severity.</li>
+  <li><strong>Currency Events:</strong> Events that keep you current but aren’t in this logbook, such
+    as a flight review logged elsewhere. Click <strong>+</strong> to add one.</li>
+  <li><strong>Places &amp; Tolerances:</strong> Places to treat as not airports, such as a private
+    strip (press Return or type a comma after each name), and how far apart times can be before
+    they’re reported as different.</li>
+</ul>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="first-time-setup.html">Set up a logbook for the first time</a></li>
+    <li><a href="violations.html">Find flights that break currency rules</a></li>
+    <li><a href="app-settings.html">Change LogTen Assistant settings</a></li>
+  </ul>
+</div>
+
+</body>
+</html>

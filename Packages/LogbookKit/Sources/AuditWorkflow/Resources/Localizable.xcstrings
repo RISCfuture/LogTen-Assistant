@@ -1,0 +1,57 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ Applied History keeps the batch and what reverting it needs; choose Verify Again there once LogTen shows the change." : {
+
+    },
+    "%@ Applied History shows the batch until this window closes." : {
+
+    },
+    "%@ Applying fixes, reverting and backing up are unavailable until it can be read, so its record of what was applied isn’t replaced." : {
+
+    },
+    "Airports, distances and night landings weren’t checked against FAA data, because no NASR cycle has been downloaded." : {
+
+    },
+    "Applied History couldn’t be read." : {
+
+    },
+    "Approaches weren’t named, because no CIFP approach data is loaded." : {
+
+    },
+    "Close the logbook’s window and open it again." : {
+
+    },
+    "LogTen received the batch, but it couldn’t be verified." : {
+
+    },
+    "No ADS-B tracks have been downloaded." : {
+
+    },
+    "No FlySto records have been synced or imported." : {
+
+    },
+    "Restore the affected entries by hand in LogTen." : {
+
+    },
+    "Smart groups weren’t evaluated, because the snapshot isn’t available." : {
+
+    },
+    "The batch can’t be reverted." : {
+
+    },
+    "The batch isn’t applied, or another batch already reverted it." : {
+
+    },
+    "The batch was delivered, but Applied History couldn’t be saved." : {
+
+    },
+    "The batch wasn’t applied." : {
+
+    },
+    "The logbook changed since the plan was made. %@" : {
+
+    }
+  },
+  "version" : "1.0"
+}

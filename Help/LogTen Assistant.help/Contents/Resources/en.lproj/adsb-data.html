@@ -1,0 +1,64 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Download ADS-B traces</title>
+  <meta name="AppleTitle" content="Download ADS-B traces">
+  <meta name="description" content="Download ADS-B traces of your aircraft from the adsb.lol archive for the days you flew, and manage the space they take.">
+  <meta name="keywords" content="ads-b, adsb, adsb.lol, traces, fetch, download, check size, icao address, mode s, hex code, n-number, cache, odbl">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="adsb-data" id="adsb-data"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>Download ADS-B traces</h1>
+
+<p>ADS-B Out broadcasts your aircraft’s position every second or so, and volunteer receivers around
+the world record it. The free adsb.lol archive keeps a copy for every day. LogTen Assistant
+downloads the days you flew, keeps only your aircraft’s traces, and compares them with your
+logbook.</p>
+
+<h2>Download traces</h2>
+
+<ol>
+  <li>Choose <strong>Audit</strong> &#9656; <strong>Fetch ADS-B Data…</strong>, or click
+    <strong>Fetch…</strong> on the Data Sources page.</li>
+  <li>Set <strong>From</strong> and <strong>To</strong>, up to a month at a time.</li>
+  <li>Under <strong>Aircraft Flown</strong>, choose the aircraft whose traces you want.</li>
+  <li>Click <strong>Check Size</strong> to see how much will be downloaded, then click
+    <strong>Download</strong>.</li>
+</ol>
+
+<p>Each day’s archive is several gigabytes, so check the size first, especially on a slow or
+metered connection. LogTen Assistant keeps only the traces of the aircraft you chose and discards
+the rest as it goes. Days you’ve already downloaded are skipped. To stop
+partway, click <strong>Stop</strong>.</p>
+
+<h2>If an aircraft isn’t listed</h2>
+
+<p>To find an aircraft in ADS-B data, LogTen Assistant needs its ICAO address, the six-character
+hex code its transponder sends (also called the Mode S code). For US-registered aircraft, it works
+this out from the N-number. For other aircraft, choose <strong>Audit</strong> &#9656;
+<strong>Logbook Settings…</strong>, click <strong>Aircraft</strong>, double-click the aircraft, and
+enter its <strong>ICAO Address</strong>.</p>
+
+<h2>Manage the space traces use</h2>
+
+<p>Downloaded traces are kept so they don’t need to be downloaded again. To see where, or to limit
+how much space they take, choose <strong>LogTen Assistant</strong> &#9656;
+<strong>Settings</strong>, click <strong>Data</strong>, then use <strong>Show in Finder</strong> or
+<strong>Keep up to</strong>.</p>
+
+<p class="note">ADS-B traces come from the adsb.lol archive, under the Open Database License
+(ODbL).</p>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="data-sources.html">Compare your logbook with flight data</a></li>
+    <li><a href="app-settings.html">Change LogTen Assistant settings</a></li>
+  </ul>
+</div>
+
+</body>
+</html>

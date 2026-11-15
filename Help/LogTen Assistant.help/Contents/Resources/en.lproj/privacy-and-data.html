@@ -1,0 +1,75 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>What LogTen Assistant sends, and what stays on your Mac</title>
+  <meta name="AppleTitle" content="What LogTen Assistant sends, and what stays on your Mac">
+  <meta name="description" content="Your logbook stays on your Mac. Every service LogTen Assistant contacts, when, and what it sends.">
+  <meta name="keywords" content="privacy, data, network, upload, sentry, crash reports, github, flysto, adsb.lol, opensky, faa, airmen, keychain, analytics, tracking">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="privacy-and-data" id="privacy-and-data"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>What LogTen Assistant sends, and what stays on your Mac</h1>
+
+<p><strong>Your logbook is never uploaded.</strong> LogTen Assistant does all its work on your Mac.
+The one exception is data logs you choose to upload to FlySto yourself. There’s no account, no
+analytics and no advertising.</p>
+
+<h2>What stays on your Mac</h2>
+
+<ul>
+  <li>Your logbook, the copies LogTen Assistant reads, and your backups.</li>
+  <li>Your review decisions and notes, and the history of fixes you applied.</li>
+  <li>Downloaded ADS-B traces and FAA data.</li>
+  <li>Your FlySto and OpenSky sign-in details, which are kept in your keychain.</li>
+</ul>
+
+<h2>What LogTen Assistant contacts</h2>
+
+<table class="options">
+  <tr><th>Service</th><th>When, and what’s sent</th></tr>
+  <tr><td>Sentry</td><td>Only if you agree, after a crash or other error. The report describes the
+    app, not you: no flight data, registrations, names or file paths. It carries a random
+    installation identifier that isn’t tied to you. LogTen Assistant asks the first time you open
+    it; change your answer any time in Settings ▸ Privacy.</td></tr>
+  <tr><td>GitHub</td><td>When LogTen Assistant checks for updates. A request for the list of public
+    releases.</td></tr>
+  <tr><td>FlySto</td><td>Only if you add an API token. Your token, to fetch your flights, and any
+    data logs you choose to upload.</td></tr>
+  <tr><td>adsb.lol (through GitHub)</td><td>When you download ADS-B traces. Requests for the public
+    archives of the days you choose. Which aircraft you chose isn’t sent; your aircraft’s traces are
+    picked out on your Mac.</td></tr>
+  <tr><td>OpenSky Network</td><td>Only if you add OpenSky credentials. Your client ID and secret, to
+    sign in.</td></tr>
+  <tr><td>FAA</td><td>When airport or approach data is downloaded. A request for the current
+    edition.</td></tr>
+  <tr><td>FAA airmen database</td><td>Only when you use <strong>Look Up…</strong> in Logbook
+    Settings. The public database is downloaded and searched on your Mac; your name isn’t
+    sent.</td></tr>
+</table>
+
+<p>Like any download, these requests reveal your Mac’s IP address to the server that answers them.
+LogTen Assistant contacts no other servers.</p>
+
+<p>The inspector’s links to FlySto and adsb.lol open in your web browser, which tells that site
+which log or aircraft you’re looking at. <strong>Show in LogTen</strong> uses the
+Accessibility permission only to select the flight in LogTen’s list; it reads LogTen’s flight list
+on your Mac and sends nothing anywhere.</p>
+
+<p>The full privacy policy is on the
+<a href="https://riscfuture.github.io/LogTen-Assistant/privacy.html">LogTen Assistant website</a>.</p>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="snapshots.html">How LogTen Assistant protects your logbook</a></li>
+    <li><a href="flysto.html">Sync flights from FlySto</a></li>
+    <li><a href="updates.html">Keep LogTen Assistant up to date</a></li>
+    <li><a href="troubleshooting.html">If something goes wrong</a></li>
+  </ul>
+</div>
+
+</body>
+</html>

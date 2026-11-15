@@ -1,0 +1,147 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>If something goes wrong</title>
+  <meta name="AppleTitle" content="If something goes wrong">
+  <meta name="description" content="What to do when LogTen Assistant can’t open a logbook, LogTen is missing or a different version, a batch of fixes isn’t verified, a workspace is from a newer version or a download fails.">
+  <meta name="keywords" content="troubleshooting, problem, error, can’t open, folder, permission, access, logten not installed, data model, version, confirm, confirmation, import, verification failed, verify again, revert, newer version, workspace, network, offline, rate limit, retry, crash, crash reports, report a problem">
+  <meta name="robots" content="index, anchor">
+  <link rel="stylesheet" href="logten-assistant-help.css">
+</head>
+<body>
+<a name="troubleshooting" id="troubleshooting"></a>
+<figure class="topicIcon"><img src="../help-icon.png" alt="" width="30" height="30"></figure>
+<h1>If something goes wrong</h1>
+
+<p>When LogTen Assistant can’t do what you asked, it says so in an alert with the reason and, when
+there’s something you can do about it, what to try. This page covers the problems you’re most
+likely to meet.</p>
+
+<h2>LogTen Assistant can’t open your logbook</h2>
+
+<p>macOS lets LogTen Assistant read only the folders you choose, so a logbook opens only after you
+pick its folder.</p>
+
+<ul>
+  <li><strong>“Doesn’t contain a LogTen logbook.”</strong> You chose the wrong folder. Choose
+    <strong>File</strong> &#9656; <strong>Open Default LogTen Logbook…</strong>, which starts in the
+    folder where LogTen keeps its logbook, or choose LogTen’s group container or the
+    <strong>LogTenProData</strong> folder inside it.</li>
+  <li><strong>A recent logbook won’t open.</strong> If you’ve moved or renamed the folder, or
+    macOS has lost the permission, right-click it in the first window’s list and choose
+    <strong>Remove from Recents</strong>, then open the folder again. You can also drag the folder onto the first
+    window.</li>
+  <li><strong>“Changed every time it was copied.”</strong> LogTen was writing to the logbook,
+    probably while syncing. Wait for LogTen to finish, then run the audit again.</li>
+</ul>
+
+<h2>LogTen isn’t installed, or is a different version</h2>
+
+<p>LogTen Assistant reads your logbook with LogTen’s own data model, so LogTen must be installed in
+your Applications folder.</p>
+
+<ul>
+  <li><strong>“Couldn’t load LogTen’s data model.”</strong> Install LogTen in the Applications
+    folder, or move it back there.</li>
+  <li><strong>The logbook uses a different data model.</strong> The logbook was last opened by a
+    newer or older LogTen than the one installed. Update LogTen on this Mac to the version that last
+    opened the logbook, then try again.</li>
+  <li><strong>A warning about the LogTen build.</strong> The import was tested with LogTen Pro
+    2026.5.0 (build 16709). With any other build, the Review step of the Apply sheet warns you
+    before you send anything. You can still go on, and each batch is verified afterward.</li>
+</ul>
+
+<h2>Sending fixes to LogTen</h2>
+
+<p>LogTen Assistant hands each batch to LogTen, and <strong>LogTen asks you to confirm the
+import</strong>. Look for LogTen’s prompt, which may be behind other windows or in the Dock. The
+batch isn’t applied until you confirm.</p>
+
+<ul>
+  <li><strong>“The batch wasn’t applied.”</strong> Your logbook changed after the Review step, for
+    example because you edited a flight or LogTen synced. Nothing was sent. Close the sheet, run the
+    audit again and apply the fixes that are still there.</li>
+  <li><strong>“The corrections couldn’t be sent to LogTen.”</strong> LogTen couldn’t be asked to
+    import the batch. Make sure LogTen is installed and not showing a dialog of its own, then try
+    again.</li>
+  <li><strong>“The logbook backup is damaged.”</strong> A file in the backup LogTen Assistant made no
+    longer matches. Back up the logbook again before applying.</li>
+  <li><strong>The last button says Record, not Apply.</strong> LogTen Assistant is set to save the
+    fixes as files instead of sending them. Change this under <strong>Advanced</strong> in
+    <a href="app-settings.html">Change LogTen Assistant settings</a>. The sample logbook always
+    records.</li>
+</ul>
+
+<h2>A batch isn’t verified</h2>
+
+<p>After LogTen imports a batch, LogTen Assistant reads your logbook again to check it.</p>
+
+<ul>
+  <li><strong>Awaiting Verification.</strong> LogTen received the batch, but the check couldn’t
+    finish, or LogTen hadn’t shown the change yet. Open <strong>Applied History</strong>, select the
+    batch and click <strong>Verify Again</strong> once LogTen shows the change.</li>
+  <li><strong>Verification Failed.</strong> The logbook doesn’t match what the batch should have
+    done. Look at the batch’s changes in Applied History, and check the flights in LogTen. Then
+    either correct them by hand, or revert the batch; see
+    <a href="reverting-a-batch.html">Undo fixes you applied</a>. To restore everything, use the
+    backup you made in LogTen.</li>
+  <li><strong>“Applied History couldn’t be saved.”</strong> The batch reached LogTen, but the record
+    of it couldn’t be written. The batch stays in Applied History until you close the window, so
+    check the disk has free space, and note what was applied.</li>
+  <li><strong>“The batch can’t be reverted.”</strong> A flight changed after the batch, or the batch
+    was already reverted. Correct the listed flights by hand in LogTen.</li>
+</ul>
+
+<h2>A workspace from a newer version</h2>
+
+<p>LogTen Assistant keeps your review decisions and history for each logbook in a workspace. If a
+newer version of LogTen Assistant saved it, an older one won’t read it, rather than risk damaging
+it. You’ll see “The logbook’s workspace can’t be opened” or “A saved document can’t be read”.
+Update LogTen Assistant; see <a href="updates.html">Keep LogTen Assistant up to date</a>.</p>
+
+<p>For any other workspace error, check that the disk has free space and that you can write to your
+home folder.</p>
+
+<h2>FlySto, OpenSky and FAA downloads fail</h2>
+
+<p>When a FlySto, OpenSky or FAA approach-data request hits a dropped connection, a timeout or a busy server, LogTen Assistant waits
+and tries again, up to three times, before it reports a problem. If a server asks it to wait a long
+time, it stops and says so.</p>
+
+<ul>
+  <li><strong>You’re offline, or a service is down.</strong> Check your connection and try again
+    later. Your logbook is never affected.</li>
+  <li><strong>FlySto says the token is wrong.</strong> Create a new API token, then choose
+    <strong>Settings</strong> &#9656; <strong>Accounts</strong>, double-click FlySto and click
+    <strong>Test Connection</strong>. See <a href="flysto.html">Sync flights from FlySto</a>.</li>
+  <li><strong>A service limits your requests.</strong> If a server says to wait only briefly,
+    LogTen Assistant waits. If it asks for longer, try again later.</li>
+</ul>
+
+<h2>Crash reports</h2>
+
+<p>The first time you open LogTen Assistant, it asks whether to send crash reports. Nothing is sent
+until you agree. To change your answer at any time, choose <strong>LogTen Assistant</strong>
+&#9656; <strong>Settings</strong>, click <strong>Privacy</strong> and turn <strong>Send crash
+reports</strong> on or off. It takes effect immediately. See <a href="privacy-and-data.html">What
+LogTen Assistant sends, and what stays on your Mac</a> for what a report holds.</p>
+
+<h2>Report a problem</h2>
+
+<p>If the message doesn’t match anything here, <a
+href="https://github.com/RISCfuture/LogTen-Assistant/issues">report it on GitHub</a>. Include the
+versions of LogTen Assistant, LogTen and macOS and the text of the alert. To report a wrong
+finding, turn on <strong>Show finding IDs</strong> in Advanced settings and include its ID. Don’t
+post your logbook or backups.</p>
+
+<div class="seealso">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="applying-fixes.html">Apply fixes to your logbook</a></li>
+    <li><a href="reverting-a-batch.html">Undo fixes you applied</a></li>
+    <li><a href="snapshots.html">How LogTen Assistant protects your logbook</a></li>
+  </ul>
+</div>
+
+</body>
+</html>
