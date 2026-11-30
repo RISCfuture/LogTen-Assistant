@@ -26,11 +26,17 @@ env:
     CODE_SIGN_ENTITLEMENTS=
 
 jobs:
+  route:
+    uses: RISCfuture/ci-workflows/.github/workflows/minerva-route.yml@1.1.0
+    permissions:
+      contents: read
+
   # The logic lives in the LogbookKit package, whose tests need no app host. Those that build a
   # synthetic LogTen store skip themselves when LogTen isn't installed, as it isn't on a runner.
   package:
     name: LogbookKit Tests
-    runs-on: xcode-27
+    needs: route
+    runs-on: ${{ fromJSON(needs.route.outputs.macos-27) }}
     timeout-minutes: 45
     steps:
       - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90  # v1.7.0
@@ -64,12 +70,25 @@ jobs:
           path: Packages/LogbookKit/.build
           key: build-package-xcode-27-${{ steps.toolchain.outputs.xcode }}-${{ hashFiles('**/Package.resolved') }}
 
+      # The Keychain tests store items in the default file-based keychain, and a runner's login
+      # keychain can be locked, which fails every write with errSecInteractionNotAllowed. The tests
+      # get an unlocked keychain of their own as the default and only keychain searched.
+      - name: Create an unlocked keychain
+        run: |
+          keychain="$RUNNER_TEMP/tests.keychain-db"
+          security create-keychain -p "" "$keychain"
+          security set-keychain-settings "$keychain"
+          security unlock-keychain -p "" "$keychain"
+          security list-keychains -d user -s "$keychain"
+          security default-keychain -d user -s "$keychain"
+
       - name: Run package tests
         run: swift test --package-path Packages/LogbookKit
 
   build:
     name: Build
-    runs-on: xcode-27
+    needs: route
+    runs-on: ${{ fromJSON(needs.route.outputs.xcode-27) }}
     timeout-minutes: 45
     steps:
       - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90  # v1.7.0
@@ -113,7 +132,8 @@ jobs:
 
   ui:
     name: UI Tests
-    runs-on: xcode-27
+    needs: route
+    runs-on: ${{ fromJSON(needs.route.outputs.macos-27) }}
     timeout-minutes: 90
     steps:
       - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90  # v1.7.0
