@@ -1,74 +1,74 @@
-import XCTest
+import Testing
 
 /// The app-wide Settings window. Each test leaves the settings it changes as it found them, since
 /// the app keeps them between launches.
-final class AppSettingsTests: XCTestCase {
-  @MainActor
-  private func openSettings() -> AppSettingsScreen {
-    OpenLogbookScreen.launch(extraArguments: ["-UITestStubs", "flysto"]).openSettings()
+@MainActor
+struct `App settings` {
+  private func openSettings() async -> AppSettingsScreen {
+    await OpenLogbookScreen.launch(extraArguments: ["-UITestStubs", "flysto"]).openSettings()
   }
 
-  @MainActor
-  func testAccountsShowWhichServicesAreSetUpAndEditCredentialsInASheet() {
-    let settings = openSettings().showAccounts()
-    settings.assertService("FlySto", shows: "Saved in Keychain")
-    settings.assertService("OpenSky Network", shows: "Not set up")
+  @Test
+  func `shows which services are set up on Accounts and edits credentials in a sheet`() async {
+    let settings = await openSettings().showAccounts()
+    await settings.assertService("FlySto", shows: "Saved in Keychain")
+    await settings.assertService("OpenSky Network", shows: "Not set up")
 
-    settings.selectService("FlySto").assertEditButton(isTitled: "Change…")
-    settings.selectService("OpenSky Network").assertEditButton(isTitled: "Set Up…")
+    await settings.selectService("FlySto").assertEditButton(isTitled: "Change…")
+    await settings.selectService("OpenSky Network").assertEditButton(isTitled: "Set Up…")
 
-    settings.editSelectedService()
-    settings.assertCredentialsSheet(forServicePrefixed: "settings.openSky", canTest: false)
-    settings.typeOpenSkyCredentials(id: "pilot-api-client", secret: "secret")
-    settings.assertCredentialsSheet(forServicePrefixed: "settings.openSky", canTest: true)
-    settings.cancelCredentials()
-    settings.assertService("OpenSky Network", shows: "Not set up")
+    await settings.editSelectedService()
+    await settings.assertCredentialsSheet(forServicePrefixed: "settings.openSky", canTest: false)
+    await settings.typeOpenSkyCredentials(id: "pilot-api-client", secret: "secret")
+    await settings.assertCredentialsSheet(forServicePrefixed: "settings.openSky", canTest: true)
+    await settings.cancelCredentials()
+    await settings.assertService("OpenSky Network", shows: "Not set up")
   }
 
-  @MainActor
-  func testUpdateChoicesStickWhileTheWindowStaysOpen() {
-    let settings = openSettings().showUpdates()
-    settings.chooseUpdateCadence("Weekly").assertUpdateCadence("Weekly")
-    settings.setIncludesPrereleases(true).assertIncludesPrereleases(true)
+  @Test
+  func `keeps update choices while the window stays open`() async {
+    let settings = await openSettings().showUpdates()
+    await settings.chooseUpdateCadence("Weekly").assertUpdateCadence("Weekly")
+    await settings.setIncludesPrereleases(true).assertIncludesPrereleases(true)
 
-    settings.showAccounts().showUpdates()
-    settings.assertUpdateCadence("Weekly")
-    settings.assertIncludesPrereleases(true)
+    await settings.showAccounts().showUpdates()
+    await settings.assertUpdateCadence("Weekly")
+    await settings.assertIncludesPrereleases(true)
 
-    settings.chooseUpdateCadence("Daily").setIncludesPrereleases(false)
+    await settings.chooseUpdateCadence("Daily").setIncludesPrereleases(false)
   }
 
-  @MainActor
-  func testSendingToLogTenNeedsADisposableLogbookInDevelopmentBuilds() {
-    let settings = openSettings().showAdvanced()
-    settings.setDisposableLogbookOpen(false)
-    settings.assertSendingNeedsDisposableLogbook(true)
-    settings.assertWriterModeChoice("Send them to LogTen", isEnabled: false)
+  @Test
+  func `requires a disposable logbook to send to LogTen in development builds`() async {
+    let settings = await openSettings().showAdvanced()
+    await settings.setDisposableLogbookOpen(false)
+    await settings.assertSendingNeedsDisposableLogbook(true)
+    await settings.assertWriterModeChoice("Send them to LogTen", isEnabled: false)
 
-    settings.setDisposableLogbookOpen(true)
-    settings.chooseWriterMode("Send them to LogTen")
-    settings.assertWriterModeSelected("Send them to LogTen")
-    settings.assertSendingNeedsDisposableLogbook(false)
+    await settings.setDisposableLogbookOpen(true)
+    await settings.chooseWriterMode("Send them to LogTen")
+    await settings.assertWriterModeSelected("Send them to LogTen")
+    await settings.assertSendingNeedsDisposableLogbook(false)
 
-    settings.chooseWriterMode("Record the import packages").setDisposableLogbookOpen(false)
+    await settings.chooseWriterMode("Record the import packages").setDisposableLogbookOpen(false)
   }
 
-  @MainActor
-  func testFindingIDsAreAToggleUnderTroubleshooting() {
-    let settings = openSettings().showAdvanced()
-    settings.setShowsFindingIDs(true).assertShowsFindingIDs(true)
-    settings.setShowsFindingIDs(false).assertShowsFindingIDs(false)
+  @Test
+  func `offers finding IDs as a toggle under Troubleshooting`() async {
+    let settings = await openSettings().showAdvanced()
+    await settings.setShowsFindingIDs(true).assertShowsFindingIDs(true)
+    await settings.setShowsFindingIDs(false).assertShowsFindingIDs(false)
   }
 
-  @MainActor
-  func testCrashReportingIsOptedOutUntilTheToggleIsSwitchedOn() {
-    let settings = openSettings().showPrivacy()
-    settings.setSendsCrashReports(false).assertSendsCrashReports(false)
+  @Test
+  func `opts out of crash reporting until the toggle is switched on`() async {
+    let settings = await openSettings().showPrivacy()
+    await settings.setSendsCrashReports(false).assertSendsCrashReports(false)
 
-    settings.setSendsCrashReports(true).assertSendsCrashReports(true)
-    settings.showAccounts().showPrivacy()
-    settings.assertSendsCrashReports(true)
+    await settings.setSendsCrashReports(true).assertSendsCrashReports(true)
+    await settings.showAccounts().showPrivacy()
+    await settings.assertSendsCrashReports(true)
 
-    settings.setSendsCrashReports(false).assertSendsCrashReports(false)
+    await settings.setSendsCrashReports(false).assertSendsCrashReports(false)
   }
 }

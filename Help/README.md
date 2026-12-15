@@ -111,13 +111,13 @@ screenshots in `docs/assets/screenshots`:
 bundle exec fastlane screenshots
 ```
 
-The lane runs `ScreenshotTests` in `LogTen AssistantUITests` on top of the `-UITestFixture sample`
+The lane runs the `Screenshots` suite in `LogTen AssistantUITests` on top of the `-UITestFixture sample`
 harness, which shows the built-in sample logbook and never touches LogTen's files. The tests pin the
 logbook window to 1100 × 700 points, take each shot once per appearance, and attach it to the
 result bundle under a slug. `Scripts/export-screenshots.sh` then recovers the captures as sRGB PNGs
 (`Scripts/extract-screenshot-attachments.sh`), scales each to the width its page publishes it at and
 writes the WebP pairs to both image folders. Its table maps every slug to the file names the Help
-pages and the site reference; adding an image means adding a capture to `ScreenshotTests` and a row
+pages and the site reference; adding an image means adding a capture to the `Screenshots` suite and a row
 to that table. The images are replaced only once every one in the table has been written.
 
 Run it on a Mac with a 2× main display, the multicolour accent colour, and Reduce Transparency,

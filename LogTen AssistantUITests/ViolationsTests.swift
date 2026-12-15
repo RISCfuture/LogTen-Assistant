@@ -1,48 +1,51 @@
-import XCTest
+import Testing
 
-final class ViolationsTests: XCTestCase {
+@MainActor
+struct `Violations page` {
   private static let flightsWithViolations = 4
   private static let uncheckedRules = 2
 
-  @MainActor
-  func testShowsTheSampleLogbooksViolations() {
-    let window = LogbookWindowScreen.launchWithSampleLogbook()
-    window.showViolations()
-    window.assertShowsViolations(onFlights: Self.flightsWithViolations)
+  @Test
+  func `shows the sample logbook’s violations`() async {
+    let window = await LogbookWindowScreen.launchWithSampleLogbook()
+    await window.showViolations()
+    await window.assertShowsViolations(onFlights: Self.flightsWithViolations)
 
-    window.selectFlight(withRegistration: "N529SF")
-    window.assertInspectorCites("14 CFR 61.58(a)(1)")
+    await window.selectFlight(withRegistration: "N529SF")
+    await window.assertInspectorCites("14 CFR 61.58(a)(1)")
 
-    window.showRule("no_proficiency_check")
-    window.assertShowsViolations(onFlights: 1)
-    XCTAssertTrue(window.summary.contains("14 CFR 61.58"), window.summary)
+    await window.showRule("no_proficiency_check")
+    await window.assertShowsViolations(onFlights: 1)
+    let summary = await window.summary
+    #expect(summary.contains("14 CFR 61.58"), "\(summary)")
   }
 
-  @MainActor
-  func testMappingTheMissingFieldChecksTheRuleThatDidntRun() {
-    let window = LogbookWindowScreen.launchWithSampleLogbook()
-    window.showViolations()
-    window.assertUncheckedRules(count: Self.uncheckedRules)
+  @Test
+  func `checks the rule that didn’t run once the missing field is mapped`() async {
+    let window = await LogbookWindowScreen.launchWithSampleLogbook()
+    await window.showViolations()
+    await window.assertUncheckedRules(count: Self.uncheckedRules)
 
-    let settings = window.openSettingsForUncheckedRuleInPageBar("no_nVGCurrency")
-    XCTAssertEqual(settings.page, "customFields")
-    settings.assertShowsFieldPicker(for: "night_vision_goggle_proficiency_check")
-    settings.mapField(role: "night_vision_goggle_proficiency_check", to: "Checkride").done()
+    let settings = await window.openSettingsForUncheckedRuleInPageBar("no_nVGCurrency")
+    #expect(settings.page == "customFields")
+    await settings.assertShowsFieldPicker(for: "night_vision_goggle_proficiency_check")
+    await settings.mapField(role: "night_vision_goggle_proficiency_check", to: "Checkride").done()
 
-    window.assertUncheckedRules(count: 0)
+    await window.assertUncheckedRules(count: 0)
   }
 
-  @MainActor
-  func testSearchNarrowsViolationsToMatchingFlights() {
-    let window = LogbookWindowScreen.launchWithSampleLogbook()
-    window.showViolations()
+  @Test
+  func `narrows violations to matching flights when searched`() async {
+    let window = await LogbookWindowScreen.launchWithSampleLogbook()
+    await window.showViolations()
 
-    window.search("N529SF")
-    window.assertShowsViolations(onFlights: 1)
-    XCTAssertTrue(window.summary.hasSuffix("on 1 flight"), window.summary)
+    await window.search("N529SF")
+    await window.assertShowsViolations(onFlights: 1)
+    let summary = await window.summary
+    #expect(summary.hasSuffix("on 1 flight"), "\(summary)")
 
-    window.search("ZZZZ")
-    window.assertShowsNoMatches()
-    XCTAssertEqual(window.summary, "No matches")
+    await window.search("ZZZZ")
+    await window.assertShowsNoMatches()
+    #expect(await window.summary == "No matches")
   }
 }

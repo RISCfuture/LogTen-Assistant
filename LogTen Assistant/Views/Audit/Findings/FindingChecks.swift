@@ -140,10 +140,9 @@ private struct CorrectionMenu: View {
   var body: some View {
     Menu(shown?.title ?? String(localized: "Choose a Correction")) {
       Picker("Correction", selection: selection) {
-        ForEach(Array(finding.corrections.enumerated()), id: \.element.id) { index, option in
+        ForEach(finding.corrections, id: \.id) { option in
           Text(option.title)
             .tag(Optional(option.id))
-            .accessibilityIdentifier("findingInspector.correctionOption.\(index)")
         }
       }
       .pickerStyle(.inline)

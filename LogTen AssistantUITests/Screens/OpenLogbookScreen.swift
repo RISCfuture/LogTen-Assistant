@@ -1,4 +1,5 @@
-import XCTest
+import Testing
+import XCUIAutomation
 import XCUITestKit
 
 /// The Open Logbook window, shown at launch when no logbook window is restored.
@@ -13,30 +14,30 @@ struct OpenLogbookScreen {
   /// Launches the app without restoring earlier windows, with crash reporting and update checks
   /// off, and waits for the Open Logbook window. Further launch arguments, such as an appearance,
   /// follow the standard ones.
-  static func launch(extraArguments: [String] = []) -> Self {
+  static func launch(extraArguments: [String] = []) async -> Self {
     let app = XCUIApplication()
     app.launchArguments += ["-ApplePersistenceIgnoreState", "YES", "-UITestRun", "YES"]
     app.launchArguments += extraArguments
-    app.launchAndWaitUntilReady { $0.buttons["openDefaultLogbookButton"] }
+    await app.launchAndWaitUntilReady { $0.buttons["openDefaultLogbookButton"] }
     return Self(app: app)
   }
 
   /// Fails the test unless the window offers to open LogTen's logbook.
-  func assertOffersDefaultLogbook(file: StaticString = #filePath, line: UInt = #line) {
-    openDefaultButton.assertExists(file: file, line: line)
+  func assertOffersDefaultLogbook(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await openDefaultButton.assertExists(sourceLocation: sourceLocation)
   }
 
   /// Opens the app-wide Settings window with its shortcut.
-  func openSettings() -> AppSettingsScreen {
+  func openSettings() async -> AppSettingsScreen {
     app.typeKey(",", modifierFlags: .command)
     let settings = AppSettingsScreen(app: app)
-    settings.window.assertExists()
+    await settings.window.assertExists()
     return settings
   }
 
   /// Chooses About LogTen Assistant from the app menu.
-  func openAbout() -> AboutScreen {
-    app.clickMenuItem("About LogTen Assistant", in: "LogTen Assistant")
+  func openAbout() async -> AboutScreen {
+    await app.clickMenuItem("About LogTen Assistant", in: "LogTen Assistant")
     return AboutScreen(app: app)
   }
 }

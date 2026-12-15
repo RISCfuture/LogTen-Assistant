@@ -206,7 +206,7 @@ platform :mac do
     FileUtils.rm_rf(result_bundle)
 
     # TEST_RUNNER_ is the prefix xcodebuild strips before handing a variable to the test runner;
-    # ScreenshotTests skips itself without it, so an ordinary UI test run takes no screenshots.
+    # the Screenshots suite skips itself without it, so an ordinary UI test run takes no screenshots.
     sh({ "TEST_RUNNER_CAPTURE_SCREENSHOTS" => "1" },
        "xcodebuild", "test",
        "-project", File.join(REPO_ROOT, XCODEPROJ),
@@ -214,7 +214,7 @@ platform :mac do
        "-destination", "platform=macOS,arch=arm64",
        "-derivedDataPath", SCREENSHOT_DERIVED_DATA,
        "-resultBundlePath", result_bundle,
-       "-only-testing:LogTen AssistantUITests/ScreenshotTests")
+       "-only-testing:LogTen AssistantUITests/Screenshots")
 
     # A skip is the failure mode this lane exists to catch, and xcodebuild reports it as success:
     # the suite skips itself on a Mac whose display or accessibility settings would change what is

@@ -1,4 +1,5 @@
-import XCTest
+import Testing
+import XCUIAutomation
 import XCUITestKit
 
 /// Audit & Fix ▸ Data Sources.
@@ -8,57 +9,67 @@ struct DataSourcesScreen {
 
   /// The status line the last data task left.
   var status: String {
-    app.descendant(id: "dataSources.status").assertExists().text
+    get async {
+      await app.descendant(id: "dataSources.status").assertExists().text
+    }
   }
 
   /// Syncs FlySto with the Sync Now button on the page and waits for the sync, and the audit
   /// after it, to finish.
   @discardableResult
-  func syncFlyStoFromPage(file: StaticString = #filePath, line: UInt = #line) -> Self {
-    startFlyStoSync(file: file, line: line)
-    assertStatus(beginsWith: "Synced", file: file, line: line)
-    app.descendant(id: "toolbar.activity").assertHidden(file: file, line: line)
+  func syncFlyStoFromPage(sourceLocation: SourceLocation = #_sourceLocation) async -> Self {
+    await startFlyStoSync(sourceLocation: sourceLocation)
+    await assertStatus(beginsWith: "Synced", sourceLocation: sourceLocation)
+    await app.descendant(id: "toolbar.activity").assertHidden(sourceLocation: sourceLocation)
     return self
   }
 
   /// Clicks the Sync Now button on the page without waiting for the sync to succeed.
-  func startFlyStoSync(file: StaticString = #filePath, line: UInt = #line) {
-    let button = app.buttons["dataSources.syncFlySto"].assertExists(file: file, line: line)
-    if !button.waitFor(NSPredicate(format: "isEnabled == true"), timeout: ScaledTimeouts.short) {
-      XCTFail("The Sync Now button never became enabled", file: file, line: line)
+  func startFlyStoSync(sourceLocation: SourceLocation = #_sourceLocation) async {
+    let button = await app.buttons["dataSources.syncFlySto"].assertExists(
+      sourceLocation: sourceLocation
+    )
+    if await !button.waitFor(
+      NSPredicate(format: "isEnabled == true"),
+      timeout: ScaledTimeouts.short
+    ) {
+      Issue.record("The Sync Now button never became enabled", sourceLocation: sourceLocation)
     }
     button.click()
   }
 
   /// Fails the test unless the Sync Now button is enabled.
-  func assertCanSyncFlySto(file: StaticString = #filePath, line: UInt = #line) {
-    let button = app.buttons["dataSources.syncFlySto"].assertExists(file: file, line: line)
+  func assertCanSyncFlySto(sourceLocation: SourceLocation = #_sourceLocation) async {
+    let button = await app.buttons["dataSources.syncFlySto"].assertExists(
+      sourceLocation: sourceLocation
+    )
     let isEnabled = NSPredicate(format: "isEnabled == true")
-    if !button.waitFor(isEnabled, timeout: ScaledTimeouts.slowElement) {
-      XCTFail("The Sync Now button never became enabled", file: file, line: line)
+    if await !button.waitFor(isEnabled, timeout: ScaledTimeouts.slowElement) {
+      Issue.record("The Sync Now button never became enabled", sourceLocation: sourceLocation)
     }
   }
 
   /// Fails the test unless the status line comes to begin with some text.
   func assertStatus(
     beginsWith prefix: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    let status = app.descendant(id: "dataSources.status").assertExists(file: file, line: line)
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    let status = await app.descendant(id: "dataSources.status").assertExists(
+      sourceLocation: sourceLocation
+    )
     let matches = NSPredicate(format: "value BEGINSWITH %@ OR label BEGINSWITH %@", prefix, prefix)
-    if !status.waitFor(matches, timeout: ScaledTimeouts.slowElement) {
-      XCTFail(
-        "Expected a status beginning “\(prefix)”, found “\(self.status)”",
-        file: file,
-        line: line
+    if await !status.waitFor(matches, timeout: ScaledTimeouts.slowElement) {
+      let found = await self.status
+      Issue.record(
+        "Expected a status beginning “\(prefix)”, found “\(found)”",
+        sourceLocation: sourceLocation
       )
     }
   }
 
   /// Fails the test unless the page is showing.
-  func assertShown(file: StaticString = #filePath, line: UInt = #line) {
-    app.descendant(id: "dataSources").assertExists(file: file, line: line)
+  func assertShown(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await app.descendant(id: "dataSources").assertExists(sourceLocation: sourceLocation)
   }
 }
 
@@ -81,34 +92,44 @@ struct ReviewQueueScreen {
 
   /// The inspector's statement of the decision.
   var decisionText: String {
-    app.descendant(id: "findingInspector.decision").assertExists().text
+    get async {
+      await app.descendant(id: "findingInspector.decision").assertExists().text
+    }
   }
 
   /// The title the decision bar's fix button shows.
-  var fixButtonTitle: String { app.buttons["decide.fix"].assertExists().label }
+  var fixButtonTitle: String {
+    get async { await app.buttons["decide.fix"].assertExists().label }
+  }
 
   /// The title the decision bar's Keep as Logged button shows.
-  var keepButtonTitle: String { app.buttons["decide.keep"].assertExists().label }
+  var keepButtonTitle: String {
+    get async { await app.buttons["decide.keep"].assertExists().label }
+  }
 
   /// The text the note field holds.
   var note: String {
-    app.textFields["findingInspector.note"].assertExists().value as? String ?? ""
+    get async {
+      await app.textFields["findingInspector.note"].assertExists().value as? String ?? ""
+    }
   }
 
   /// Selects the finding on an aircraft's flight.
-  func selectFinding(onAircraft registration: String) -> Self {
+  func selectFinding(onAircraft registration: String) async -> Self {
     let cell = table.staticTexts.matching(NSPredicate(format: "value == %@", registration))
       .firstMatch
-    cell.assertExists().click()
+    await cell.assertExists().click()
     return self
   }
 
   /// Chooses one of the selected finding's correction options from the inspector's menu, by its
   /// position.
   @discardableResult
-  func chooseCorrection(_ index: Int) -> Self {
-    app.menuButtons["findingInspector.correctionOptions"].assertExists().click()
-    app.menuItems["findingInspector.correctionOption.\(index)"].assertExists().click()
+  func chooseCorrection(_ index: Int) async -> Self {
+    let options = await app.menuButtons["findingInspector.correctionOptions"].assertExists()
+    options.click()
+    let option = options.menuItems.matching(identifier: "menuAction:").element(boundBy: index)
+    await option.assertExists().click()
     return self
   }
 
@@ -116,44 +137,42 @@ struct ReviewQueueScreen {
   /// fixed includes a line.
   func assertFixBreakdown(
     includes text: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    app.staticTexts
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    await app.staticTexts
       .matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", text, text))
       .firstMatch
-      .assertExists(file: file, line: line)
+      .assertExists(sourceLocation: sourceLocation)
   }
 
   /// Clicks the decision bar's fix button: Mark for Correction, Fix in LogTen, Mark to Fix, or
   /// Mark as Unreviewed once the selection is marked.
   @discardableResult
-  func fix() -> Self {
-    app.buttons["decide.fix"].assertExists().click()
+  func fix() async -> Self {
+    await app.buttons["decide.fix"].assertExists().click()
     return self
   }
 
   /// Clicks the decision bar's Keep as Logged button, or Mark as Unreviewed once the selection
   /// is kept.
   @discardableResult
-  func keep() -> Self {
-    app.buttons["decide.keep"].assertExists().click()
+  func keep() async -> Self {
+    await app.buttons["decide.keep"].assertExists().click()
     return self
   }
 
   /// Selects a finding by its position in the table.
   @discardableResult
-  func selectRow(_ index: Int) -> Self {
-    rows.element(boundBy: index).staticTexts.firstMatch.assertExists().click()
+  func selectRow(_ index: Int) async -> Self {
+    await rows.element(boundBy: index).staticTexts.firstMatch.assertExists().click()
     return self
   }
 
   /// Adds a row to the selection, or removes it, with a Command-click.
   @discardableResult
-  func toggleRow(_ index: Int) -> Self {
-    XCUIElement.perform(withKeyModifiers: .command) {
-      rows.element(boundBy: index).staticTexts.firstMatch.assertExists().click()
-    }
+  func toggleRow(_ index: Int) async -> Self {
+    let row = await rows.element(boundBy: index).staticTexts.firstMatch.assertExists()
+    XCUIElement.perform(withKeyModifiers: .command) { row.click() }
     return self
   }
 
@@ -162,58 +181,58 @@ struct ReviewQueueScreen {
   func assertDecisionBadge(
     ofRow index: Int,
     is name: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
     let row = rows.element(boundBy: index)
-    let badge = row.images["findingsTable.decision"].assertExists(file: file, line: line)
-    if !badge.waitFor(NSPredicate(format: "label == %@", name)) {
-      XCTFail(
+    let badge = await row.images["findingsTable.decision"].assertExists(
+      sourceLocation: sourceLocation
+    )
+    if await !badge.waitFor(NSPredicate(format: "label == %@", name)) {
+      Issue.record(
         "Expected row \(index) to read “\(name)”, found “\(badge.label)”",
-        file: file,
-        line: line
+        sourceLocation: sourceLocation
       )
     }
   }
 
   /// Fails the test unless the table is on screen.
-  func assertShowsTable(file: StaticString = #filePath, line: UInt = #line) {
-    table.assertExists(file: file, line: line)
+  func assertShowsTable(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await table.assertExists(sourceLocation: sourceLocation)
   }
 
   /// Fails the test unless the table has been replaced by an empty state.
-  func assertShowsNoTable(file: StaticString = #filePath, line: UInt = #line) {
-    table.assertHidden(file: file, line: line)
+  func assertShowsNoTable(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await table.assertHidden(sourceLocation: sourceLocation)
   }
 
   /// Clicks Show Data Sources on the empty state a comparison queue without evidence shows.
-  func showDataSourcesFromEmptyState() -> DataSourcesScreen {
-    app.buttons["emptyQueue.dataSources"].assertExists().click()
+  func showDataSourcesFromEmptyState() async -> DataSourcesScreen {
+    await app.buttons["emptyQueue.dataSources"].assertExists().click()
     return DataSourcesScreen(app: app)
   }
 
   /// Fails the test unless the empty state offering Data Sources is showing.
-  func assertOffersDataSources(file: StaticString = #filePath, line: UInt = #line) {
-    app.buttons["emptyQueue.dataSources"].assertExists(file: file, line: line)
+  func assertOffersDataSources(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await app.buttons["emptyQueue.dataSources"].assertExists(sourceLocation: sourceLocation)
   }
 
   /// Clicks Show All Flights on the empty state a recent scope leaves.
-  func showAllFlights() {
-    app.buttons["emptyQueue.showAllFlights"].assertExists().click()
+  func showAllFlights() async {
+    await app.buttons["emptyQueue.showAllFlights"].assertExists().click()
   }
 
   /// Records a decision from the More Decisions menu, such as `needs_evidence`.
   @discardableResult
-  func decideFromMoreMenu(_ decision: String) -> Self {
-    app.descendant(id: "findingInspector.moreDecisions").assertExists().click()
-    app.menuItems["decide.\(decision)"].assertExists().click()
+  func decideFromMoreMenu(_ decision: String) async -> Self {
+    await app.descendant(id: "findingInspector.moreDecisions").assertExists().click()
+    await app.menuItems["decide.\(decision)"].assertExists().click()
     return self
   }
 
   /// Types a note into the inspector and commits it.
   @discardableResult
-  func typeNote(_ text: String) -> Self {
-    let note = app.textFields["findingInspector.note"].assertExists()
+  func typeNote(_ text: String) async -> Self {
+    let note = await app.textFields["findingInspector.note"].assertExists()
     note.click()
     note.typeText(text)
     note.typeKey(.return, modifierFlags: [])
@@ -236,48 +255,46 @@ struct ReviewQueueScreen {
 
   /// Does what the decision bar's fix button shows, with Space.
   @discardableResult
-  func fixWithSpace(file: StaticString = #filePath, line: UInt = #line) -> Self {
-    awaitKeyboardFocus(file: file, line: line)
+  func fixWithSpace(sourceLocation: SourceLocation = #_sourceLocation) async -> Self {
+    await awaitKeyboardFocus(sourceLocation: sourceLocation)
     app.typeKey(" ", modifierFlags: [])
     return self
   }
 
   /// Shows the inspector with Return.
   @discardableResult
-  func showInspectorWithReturn(file: StaticString = #filePath, line: UInt = #line) -> Self {
-    awaitKeyboardFocus(file: file, line: line)
+  func showInspectorWithReturn(sourceLocation: SourceLocation = #_sourceLocation) async -> Self {
+    await awaitKeyboardFocus(sourceLocation: sourceLocation)
     app.typeKey(.return, modifierFlags: [])
     return self
   }
 
   /// Waits for the table to take keyboard focus, which the table's key handlers need.
-  private func awaitKeyboardFocus(file: StaticString, line: UInt) {
-    if !table.waitFor(NSPredicate(format: "hasKeyboardFocus == true")) {
-      XCTFail("The findings table never took keyboard focus", file: file, line: line)
+  private func awaitKeyboardFocus(sourceLocation: SourceLocation) async {
+    if await !table.waitFor(NSPredicate(format: "hasKeyboardFocus == true")) {
+      Issue.record("The findings table never took keyboard focus", sourceLocation: sourceLocation)
     }
   }
 
   /// Fails the test unless the finding inspector is on screen or hidden.
   func assertInspector(
     isShown: Bool,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
     let inspector = app.descendant(id: "findingInspector")
     if isShown {
-      inspector.assertExists(file: file, line: line)
+      await inspector.assertExists(sourceLocation: sourceLocation)
     } else {
-      inspector.assertHidden(file: file, line: line)
+      await inspector.assertHidden(sourceLocation: sourceLocation)
     }
   }
 
   /// Fails the test unless the inspector proposes changing a field.
   func assertProposesChange(
     to field: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    app.descendant(id: "proposedChange.\(field)").assertExists(file: file, line: line)
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    await app.descendant(id: "proposedChange.\(field)").assertExists(sourceLocation: sourceLocation)
   }
 }
 
@@ -287,63 +304,66 @@ struct ApprovedScreen {
   let app: XCUIApplication
 
   /// Opens the Apply sheet and waits for its plan.
-  func applyApprovedFixes() -> ApplyReviewScreen {
-    app.buttons["approved.apply"].assertExists().click()
-    app.buttons["apply.continue"].assertExists()
+  func applyApprovedFixes() async -> ApplyReviewScreen {
+    await app.buttons["approved.apply"].assertExists().click()
+    await app.buttons["apply.continue"].assertExists()
     return ApplyReviewScreen(app: app)
   }
 
   /// Opens the Apply sheet with the toolbar button and waits for its plan.
-  func applyApprovedFixesFromToolbar() -> ApplyReviewScreen {
-    app.buttons["toolbar.applyApproved"].assertExists().click()
-    app.buttons["apply.continue"].assertExists()
+  func applyApprovedFixesFromToolbar() async -> ApplyReviewScreen {
+    await app.buttons["toolbar.applyApproved"].assertExists().click()
+    await app.buttons["apply.continue"].assertExists()
     return ApplyReviewScreen(app: app)
   }
 
   /// Opens the Apply sheet with the toolbar button when only hand fixes are marked, and waits
   /// for its Fix in LogTen list.
-  func fixInLogTenFromToolbar() -> FixInLogTenScreen {
-    app.buttons["toolbar.applyApproved"].assertExists().click()
-    app.buttons["apply.checkAgain"].assertExists()
+  func fixInLogTenFromToolbar() async -> FixInLogTenScreen {
+    await app.buttons["toolbar.applyApproved"].assertExists().click()
+    await app.buttons["apply.checkAgain"].assertExists()
     return FixInLogTenScreen(app: app)
   }
 
   /// Fails the test unless the page is the empty state with no way to apply.
-  func assertNothingApproved(file: StaticString = #filePath, line: UInt = #line) {
-    app.staticTexts["No Approved Fixes"].assertExists(file: file, line: line)
-    app.buttons["approved.apply"].assertHidden(file: file, line: line)
+  func assertNothingApproved(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await app.staticTexts["No Approved Fixes"].assertExists(sourceLocation: sourceLocation)
+    await app.buttons["approved.apply"].assertHidden(sourceLocation: sourceLocation)
   }
 
   /// Fails the test unless the toolbar's Apply Fixes button is enabled or disabled.
   func assertToolbarApply(
     isEnabled: Bool,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    let button = app.buttons["toolbar.applyApproved"].assertExists(file: file, line: line)
-    XCTAssertEqual(button.isEnabled, isEnabled, file: file, line: line)
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    let button = await app.buttons["toolbar.applyApproved"].assertExists(
+      sourceLocation: sourceLocation
+    )
+    #expect(button.isEnabled == isEnabled, sourceLocation: sourceLocation)
   }
 
   /// Fails the test unless every approved row carries the badge for a fix recorded before.
-  func assertRowsMarkedRecorded(file: StaticString = #filePath, line: UInt = #line) {
-    let table = app.outlines["findingsTable.approved"].assertExists(file: file, line: line)
+  func assertRowsMarkedRecorded(sourceLocation: SourceLocation = #_sourceLocation) async {
+    let table = await app.outlines["findingsTable.approved"].assertExists(
+      sourceLocation: sourceLocation
+    )
     for index in 0..<table.outlineRows.count {
       let row = table.outlineRows.element(boundBy: index)
-      row.images["findingsTable.recorded"].assertExists(file: file, line: line)
+      await row.images["findingsTable.recorded"].assertExists(sourceLocation: sourceLocation)
     }
   }
 
   /// Selects the approved row at a position and withdraws its approval from the inspector's
   /// More Decisions menu.
-  func withdrawApproval(ofRow index: Int) {
-    ReviewQueueScreen(app: app, table: app.outlines["findingsTable.approved"])
+  func withdrawApproval(ofRow index: Int) async {
+    await ReviewQueueScreen(app: app, table: app.outlines["findingsTable.approved"])
       .selectRow(index)
       .decideFromMoreMenu("unreviewed")
   }
 
   /// Fails the test unless the page notes that approved fixes were recorded but not sent.
-  func assertNotesRecordedFixes(file: StaticString = #filePath, line: UInt = #line) {
-    app.descendant(id: "approved.recordedNote").assertExists(file: file, line: line)
+  func assertNotesRecordedFixes(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await app.descendant(id: "approved.recordedNote").assertExists(sourceLocation: sourceLocation)
   }
 }
 
@@ -353,28 +373,30 @@ struct ApplyReviewScreen {
   let app: XCUIApplication
 
   /// Continues to the backup step.
-  func continueToBackUp() -> ApplyBackUpScreen {
-    app.buttons["apply.continue"].assertExists().click()
-    app.buttons["apply.backUp"].assertExists()
+  func continueToBackUp() async -> ApplyBackUpScreen {
+    await app.buttons["apply.continue"].assertExists().click()
+    await app.buttons["apply.backUp"].assertExists()
     return ApplyBackUpScreen(app: app)
   }
 
   /// Makes both backups and applies the batches.
-  func backUpAndApply() -> ApplyBatchesScreen {
-    continueToBackUp().backUp().confirmLogTenBackup().continueToApply().apply()
+  func backUpAndApply() async -> ApplyBatchesScreen {
+    await continueToBackUp().backUp().confirmLogTenBackup().continueToApply().apply()
   }
 
   /// Closes the sheet with Cancel.
-  func cancel() {
-    app.buttons["apply.close"].assertExists().click()
-    app.buttons["apply.continue"].assertHidden()
+  func cancel() async {
+    await app.buttons["apply.close"].assertExists().click()
+    await app.buttons["apply.continue"].assertHidden()
   }
 
   /// Fails the test unless the plan notes fixes recorded before and shows when each operation
   /// was recorded.
-  func assertShowsRecordedBefore(file: StaticString = #filePath, line: UInt = #line) {
-    app.descendant(id: "apply.recordedNote").assertExists(file: file, line: line)
-    app.descendant(id: "apply.operation.recorded").assertExists(file: file, line: line)
+  func assertShowsRecordedBefore(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await app.descendant(id: "apply.recordedNote").assertExists(sourceLocation: sourceLocation)
+    await app.descendant(id: "apply.operation.recorded").assertExists(
+      sourceLocation: sourceLocation
+    )
   }
 }
 
@@ -385,39 +407,38 @@ struct ApplyBackUpScreen {
 
   /// Backs up the logbook and waits for the backup to be listed.
   @discardableResult
-  func backUp() -> Self {
-    app.buttons["apply.backUp"].assertExists().click()
-    app.descendant(id: "apply.backupDone").assertExists()
+  func backUp() async -> Self {
+    await app.buttons["apply.backUp"].assertExists().click()
+    await app.descendant(id: "apply.backupDone").assertExists()
     return self
   }
 
   /// Switches on the acknowledgement of a backup made in LogTen.
   @discardableResult
-  func confirmLogTenBackup() -> Self {
-    app.descendant(id: "apply.confirmsLogTenBackup").assertExists().click()
+  func confirmLogTenBackup() async -> Self {
+    await app.descendant(id: "apply.confirmsLogTenBackup").assertExists().click()
     return self
   }
 
   /// Fails the test unless the Continue button is enabled or disabled.
-  func assertContinue(isEnabled: Bool, file: StaticString = #filePath, line: UInt = #line) {
-    let button = app.buttons["apply.continue"].assertExists(file: file, line: line)
-    XCTAssertEqual(button.isEnabled, isEnabled, file: file, line: line)
+  func assertContinue(isEnabled: Bool, sourceLocation: SourceLocation = #_sourceLocation) async {
+    let button = await app.buttons["apply.continue"].assertExists(sourceLocation: sourceLocation)
+    #expect(button.isEnabled == isEnabled, sourceLocation: sourceLocation)
   }
 
   /// Fails the test unless Continue asks before going on with one backup, then cancels.
   func assertAsksBeforeContinuingWithOneBackup(
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    app.buttons["apply.continue"].assertExists(file: file, line: line).click()
-    app.buttons["apply.oneBackup.cancel"].assertExists(file: file, line: line).click()
-    app.buttons["apply.oneBackup.cancel"].assertHidden(file: file, line: line)
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    await app.buttons["apply.continue"].assertExists(sourceLocation: sourceLocation).click()
+    await app.buttons["apply.oneBackup.cancel"].assertExists(sourceLocation: sourceLocation).click()
+    await app.buttons["apply.oneBackup.cancel"].assertHidden(sourceLocation: sourceLocation)
   }
 
   /// Continues to the last step, where the batches are applied.
-  func continueToApply() -> ApplyBatchesScreen {
-    app.buttons["apply.continue"].assertExists().click()
-    app.buttons["apply.apply"].assertExists()
+  func continueToApply() async -> ApplyBatchesScreen {
+    await app.buttons["apply.continue"].assertExists().click()
+    await app.buttons["apply.apply"].assertExists()
     return ApplyBatchesScreen(app: app)
   }
 }
@@ -429,30 +450,32 @@ struct ApplyBatchesScreen {
 
   /// The title of the button that applies or records the batches.
   var applyTitle: String {
-    app.buttons["apply.apply"].assertExists().label
+    get async {
+      await app.buttons["apply.apply"].assertExists().label
+    }
   }
 
   /// Applies or records the batches.
-  func apply() -> Self {
-    app.buttons["apply.apply"].assertExists().click()
+  func apply() async -> Self {
+    await app.buttons["apply.apply"].assertExists().click()
     return self
   }
 
   /// Closes the sheet with Cancel.
-  func cancel() {
-    app.buttons["apply.close"].assertExists().click()
-    app.buttons["apply.apply"].assertHidden()
+  func cancel() async {
+    await app.buttons["apply.close"].assertExists().click()
+    await app.buttons["apply.apply"].assertHidden()
   }
 
   /// Fails the test unless the apply button is enabled or disabled.
-  func assertApply(isEnabled: Bool, file: StaticString = #filePath, line: UInt = #line) {
-    let button = app.buttons["apply.apply"].assertExists(file: file, line: line)
-    XCTAssertEqual(button.isEnabled, isEnabled, file: file, line: line)
+  func assertApply(isEnabled: Bool, sourceLocation: SourceLocation = #_sourceLocation) async {
+    let button = await app.buttons["apply.apply"].assertExists(sourceLocation: sourceLocation)
+    #expect(button.isEnabled == isEnabled, sourceLocation: sourceLocation)
   }
 
   /// Closes the sheet on Applied History once applying has finished.
-  func showAppliedHistory() -> AppliedHistoryScreen {
-    app.buttons["apply.showHistory"].assertExists(timeout: ScaledTimeouts.slowElement).click()
+  func showAppliedHistory() async -> AppliedHistoryScreen {
+    await app.buttons["apply.showHistory"].assertExists(timeout: ScaledTimeouts.slowElement).click()
     return AppliedHistoryScreen(app: app)
   }
 
@@ -461,17 +484,17 @@ struct ApplyBatchesScreen {
   func assertBatch(
     _ index: Int,
     shows status: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) -> Self {
-    let batch = app.descendant(id: "apply.batch.\(index)").assertExists(file: file, line: line)
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async -> Self {
+    let batch = await app.descendant(id: "apply.batch.\(index)").assertExists(
+      sourceLocation: sourceLocation
+    )
     let matches = NSPredicate(format: "value == %@ OR label == %@", status, status)
-    if !batch.waitFor(matches, timeout: ScaledTimeouts.slowElement) {
+    if await !batch.waitFor(matches, timeout: ScaledTimeouts.slowElement) {
       let found = batch.text
-      XCTFail(
+      Issue.record(
         "Expected batch \(index) to show “\(status)”, found “\(found)”",
-        file: file,
-        line: line
+        sourceLocation: sourceLocation
       )
     }
     return self
@@ -485,74 +508,86 @@ struct AppliedHistoryScreen {
 
   /// The page bar's summary, such as "Nothing applied".
   var summary: String {
-    app.descendant(id: "pageBar.summary").assertExists().text
+    get async {
+      await app.descendant(id: "pageBar.summary").assertExists().text
+    }
   }
 
   /// Fails the test unless the page is the empty state.
-  func assertNothingApplied(file: StaticString = #filePath, line: UInt = #line) {
-    app.staticTexts["Nothing Applied"].assertExists(file: file, line: line)
+  func assertNothingApplied(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await app.staticTexts["Nothing Applied"].assertExists(sourceLocation: sourceLocation)
   }
 
   /// Selects the batch at a position in the table, newest first.
   @discardableResult
-  func selectBatch(_ index: Int) -> Self {
-    let rows = app.outlines["appliedHistory"].assertExists().outlineRows
-    rows.element(boundBy: index).staticTexts.firstMatch.assertExists().click()
+  func selectBatch(_ index: Int) async -> Self {
+    let rows = await app.outlines["appliedHistory"].assertExists().outlineRows
+    await rows.element(boundBy: index).staticTexts.firstMatch.assertExists().click()
     return self
   }
 
   /// Fails the test unless the table lists a number of batches.
-  func assertBatchCount(_ count: Int, file: StaticString = #filePath, line: UInt = #line) {
-    let rows = app.outlines["appliedHistory"].assertExists(file: file, line: line).outlineRows
-    let deadline = Date.now.addingTimeInterval(ScaledTimeouts.slowElement)
-    while rows.count != count, Date.now < deadline {
-      RunLoop.current.run(until: .now.addingTimeInterval(0.2))
-    }
+  func assertBatchCount(_ count: Int, sourceLocation: SourceLocation = #_sourceLocation) async {
+    let rows = await app.outlines["appliedHistory"].assertExists(sourceLocation: sourceLocation)
+      .outlineRows
+    _ = await waitUntil(timeout: ScaledTimeouts.slowElement) { rows.count == count }
     if rows.count != count {
-      XCTFail("Expected \(count) batches, found \(rows.count)", file: file, line: line)
+      Issue.record("Expected \(count) batches, found \(rows.count)", sourceLocation: sourceLocation)
     }
   }
 
   /// Fails the test unless the selected batch's status reads `expected`.
   func assertSelectedStatus(
     _ expected: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    let status = app.descendant(id: "appliedHistory.status").assertExists(file: file, line: line)
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    let status = await app.descendant(id: "appliedHistory.status").assertExists(
+      sourceLocation: sourceLocation
+    )
     let matches = NSPredicate(format: "value == %@ OR label == %@", expected, expected)
-    if !status.waitFor(matches, timeout: ScaledTimeouts.slowElement) {
-      XCTFail("Expected the status “\(expected)”, found “\(status.text)”", file: file, line: line)
+    if await !status.waitFor(matches, timeout: ScaledTimeouts.slowElement) {
+      Issue.record(
+        "Expected the status “\(expected)”, found “\(status.text)”",
+        sourceLocation: sourceLocation
+      )
     }
   }
 
   /// Fails the test unless the inspector's Revert Batch button is enabled or disabled.
-  func assertRevert(isEnabled: Bool, file: StaticString = #filePath, line: UInt = #line) {
-    let button = app.buttons["appliedHistory.revert"].assertExists(file: file, line: line)
-    XCTAssertEqual(button.isEnabled, isEnabled, file: file, line: line)
+  func assertRevert(isEnabled: Bool, sourceLocation: SourceLocation = #_sourceLocation) async {
+    let button = await app.buttons["appliedHistory.revert"].assertExists(
+      sourceLocation: sourceLocation
+    )
+    #expect(button.isEnabled == isEnabled, sourceLocation: sourceLocation)
   }
 
   /// Reverts the selected batch from the inspector, acknowledging the backup made in LogTen.
-  func revertSelectedBatch() {
-    app.buttons["appliedHistory.revert"].assertExists().click()
-    app.descendant(id: "revert.confirmsLogTenBackup").assertExists().click()
-    app.buttons["revert.confirm"].assertExists().click()
-    app.buttons["revert.confirm"].assertHidden(timeout: ScaledTimeouts.slowElement)
+  func revertSelectedBatch() async {
+    await app.buttons["appliedHistory.revert"].assertExists().click()
+    await app.descendant(id: "revert.confirmsLogTenBackup").assertExists().click()
+    await app.buttons["revert.confirm"].assertExists().click()
+    await app.buttons["revert.confirm"].assertHidden(timeout: ScaledTimeouts.slowElement)
   }
 
   /// Fails the test unless an applied batch changes a field, selecting each batch in turn.
   func assertAppliedChange(
     to field: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    let rows = app.outlines["appliedHistory"].assertExists(file: file, line: line).outlineRows
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    let rows = await app.outlines["appliedHistory"].assertExists(sourceLocation: sourceLocation)
+      .outlineRows
     let change = app.descendant(id: "proposedChange.\(field)")
-    let isApplied = (0..<rows.count).contains { index in
-      rows.element(boundBy: index).staticTexts.firstMatch.assertExists().click()
-      return change.waitForExistence(timeout: ScaledTimeouts.short)
+    var isApplied = false
+    for index in 0..<rows.count {
+      await rows.element(boundBy: index).staticTexts.firstMatch.assertExists().click()
+      if await change.wait(timeout: ScaledTimeouts.short) {
+        isApplied = true
+        break
+      }
     }
-    if !isApplied { XCTFail("No applied batch changes \(field)", file: file, line: line) }
+    if !isApplied {
+      Issue.record("No applied batch changes \(field)", sourceLocation: sourceLocation)
+    }
   }
 }
 
@@ -569,25 +604,31 @@ struct FixInLogTenScreen {
   /// The count of findings cleared that the last check reported, such as “1 of 2 findings
   /// cleared.”
   var clearedSummary: String {
-    app.descendant(id: "apply.clearedSummary").assertExists(timeout: ScaledTimeouts.slowElement)
+    get async {
+      await app.descendant(id: "apply.clearedSummary").assertExists(
+        timeout: ScaledTimeouts.slowElement
+      )
       .text
+    }
   }
 
   /// Audits the logbook again with Check Again.
   @discardableResult
-  func checkAgain() -> Self {
-    app.buttons["apply.checkAgain"].assertExists().click()
+  func checkAgain() async -> Self {
+    await app.buttons["apply.checkAgain"].assertExists().click()
     return self
   }
 
   /// Fails the test unless a listed finding reads as still flagged.
-  func assertStillFlagged(file: StaticString = #filePath, line: UInt = #line) {
-    app.descendant(id: "apply.handFix.stillFlagged").assertExists(file: file, line: line)
+  func assertStillFlagged(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await app.descendant(id: "apply.handFix.stillFlagged").assertExists(
+      sourceLocation: sourceLocation
+    )
   }
 
   /// Closes the sheet with Done.
-  func done() {
-    app.buttons["apply.close"].assertExists().click()
-    app.buttons["apply.checkAgain"].assertHidden()
+  func done() async {
+    await app.buttons["apply.close"].assertExists().click()
+    await app.buttons["apply.checkAgain"].assertHidden()
   }
 }

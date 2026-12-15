@@ -1,4 +1,5 @@
-import XCTest
+import Testing
+import XCUIAutomation
 import XCUITestKit
 
 /// A logbook window showing the built-in sample logbook.
@@ -33,7 +34,9 @@ struct LogbookWindowScreen {
 
   /// The page bar's summary, such as "12 of 40 to review".
   var summary: String {
-    app.descendant(id: "pageBar.summary").assertExists().text
+    get async {
+      await app.descendant(id: "pageBar.summary").assertExists().text
+    }
   }
 
   /**
@@ -56,16 +59,16 @@ struct LogbookWindowScreen {
     slowAudit: Bool = false,
     windowSize: CGSize = defaultWindowSize,
     extraArguments: [String] = []
-  ) -> Self {
+  ) async -> Self {
     let app = XCUIApplication()
     app.launchArguments += ["-ApplePersistenceIgnoreState", "YES", "-UITestFixture", "sample"]
     app.launchArguments += ["-NSAutomaticWindowAnimationsEnabled", "NO"]
     app.launchArguments += windowSize.logbookWindowSizeArguments + extraArguments
     if stubsFlySto { app.launchArguments += ["-UITestStubs", "flysto"] }
     if slowAudit { app.launchArguments += ["-UITestLoadDelay", "3"] }
-    app.launchAndWaitUntilReady { $0.outlines["findingsTable.logbook_consistency"] }
+    await app.launchAndWaitUntilReady { $0.outlines["findingsTable.logbook_consistency"] }
     let screen = Self(app: app)
-    screen.assertWindowSettled()
+    await screen.assertWindowSettled()
     return screen
   }
 
@@ -85,35 +88,38 @@ struct LogbookWindowScreen {
 
   /// Fails the test unless the app is frontmost and its logbook window is on screen, in front, and
   /// no longer moving.
-  private func assertWindowSettled() {
-    XCTAssertEqual(app.state, .runningForeground, "The app isn’t frontmost")
-    if !logbookWindow.waitUntilSettled(timeout: ScaledTimeouts.slowElement) {
-      XCTFail("The logbook window never came to rest in front: \(logbookWindow)")
+  private func assertWindowSettled() async {
+    #expect(app.state == .runningForeground, "The app isn’t frontmost")
+    if await !logbookWindow.waitUntilSettled(timeout: ScaledTimeouts.slowElement) {
+      Issue.record("The logbook window never came to rest in front: \(logbookWindow)")
     }
   }
 
   /// Shows Violations ▸ All Violations.
-  func showViolations() {
-    app.descendant(id: "sidebar.violations").assertExists().click()
-    violationsTable.assertExists()
+  func showViolations() async {
+    await app.descendant(id: "sidebar.violations").assertExists().click()
+    await violationsTable.assertExists()
   }
 
   /// Fails the test unless an alert reports a failed task, then dismisses it with OK.
-  func dismissErrorAlert(file: StaticString = #filePath, line: UInt = #line) {
-    errorAlert.assertExists(timeout: ScaledTimeouts.slowElement, file: file, line: line)
+  func dismissErrorAlert(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await errorAlert.assertExists(
+      timeout: ScaledTimeouts.slowElement,
+      sourceLocation: sourceLocation
+    )
     errorAlert.buttons["OK"].click()
-    errorAlert.assertHidden(file: file, line: line)
+    await errorAlert.assertHidden(sourceLocation: sourceLocation)
   }
 
   /// Shows Audit & Fix ▸ Data Sources.
-  func showDataSources() -> DataSourcesScreen {
-    app.descendant(id: "sidebar.audit.data_sources").assertExists().click()
+  func showDataSources() async -> DataSourcesScreen {
+    await app.descendant(id: "sidebar.audit.data_sources").assertExists().click()
     return dataSources
   }
 
   /// Shows a review queue, by its identifier, such as `unmatched_activity`.
-  func showQueue(_ queue: String) -> ReviewQueueScreen {
-    app.descendant(id: "sidebar.audit.\(queue)").assertExists().click()
+  func showQueue(_ queue: String) async -> ReviewQueueScreen {
+    await app.descendant(id: "sidebar.audit.\(queue)").assertExists().click()
     return reviewQueue(queue)
   }
 
@@ -124,61 +130,66 @@ struct LogbookWindowScreen {
 
   /// Shows the logbook-consistency findings of a category of checks, by its identifier, such as
   /// `times`.
-  func showChecks(_ category: String) -> ReviewQueueScreen {
-    app.descendant(id: "sidebar.checks.\(category)").assertExists().click()
+  func showChecks(_ category: String) async -> ReviewQueueScreen {
+    await app.descendant(id: "sidebar.checks.\(category)").assertExists().click()
     return ReviewQueueScreen(app: app, table: app.outlines["findingsTable.checks.\(category)"])
   }
 
   /// Types into the toolbar search field after focusing it with Find.
-  func search(_ text: String) {
+  func search(_ text: String) async {
     app.typeKey("f", modifierFlags: .command)
-    let field = app.searchFields.firstMatch.assertExists()
+    let field = await app.searchFields.firstMatch.assertExists()
     field.typeKey("a", modifierFlags: .command)
     field.typeText(text)
   }
 
   /// Empties the toolbar search field.
-  func clearSearch() {
-    let field = app.searchFields.firstMatch.assertExists()
+  func clearSearch() async {
+    let field = await app.searchFields.firstMatch.assertExists()
     field.click()
     field.typeKey("a", modifierFlags: .command)
     field.typeKey(.delete, modifierFlags: [])
   }
 
   /// Chooses a segment of the page bar's scope control, such as "Last 90 Days".
-  func chooseScope(_ segment: String) {
-    app.descendant(id: "pageBar.scope").assertExists().radioButtons[segment].assertExists().click()
+  func chooseScope(_ segment: String) async {
+    let scope = await app.descendant(id: "pageBar.scope").assertExists()
+    await scope.radioButtons[segment].assertExists().click()
   }
 
   /// Fails the test unless a segment of the scope control is selected.
   func assertScopeSelected(
     _ segment: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
   ) {
     let selected = app.descendant(id: "pageBar.scope").radioButtons[segment].value as? Int
-    XCTAssertEqual(selected, 1, file: file, line: line)
+    #expect(selected == 1, sourceLocation: sourceLocation)
   }
 
   /// Runs the audit from the toolbar and waits for it to start and finish.
-  func runAudit(file: StaticString = #filePath, line: UInt = #line) {
-    app.buttons["toolbar.runAudit"].assertExists(file: file, line: line).click()
+  func runAudit(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await app.buttons["toolbar.runAudit"].assertExists(sourceLocation: sourceLocation).click()
     let activity = app.descendant(id: "toolbar.activity")
-    activity.assertExists("The audit never started", file: file, line: line)
-    activity.assertHidden("The audit never finished", file: file, line: line)
-    app.buttons["toolbar.runAudit"].assertExists(file: file, line: line)
+    await activity.assertExists("The audit never started", sourceLocation: sourceLocation)
+    await activity.assertHidden("The audit never finished", sourceLocation: sourceLocation)
+    await app.buttons["toolbar.runAudit"].assertExists(sourceLocation: sourceLocation)
   }
 
   /// Fails the test unless the page bar's summary reads `expected` once the audit is done.
   func assertSummary(
     _ expected: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    let summary = app.descendant(id: "pageBar.summary").assertExists(file: file, line: line)
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    let summary = await app.descendant(id: "pageBar.summary").assertExists(
+      sourceLocation: sourceLocation
+    )
     let matches = NSPredicate(format: "value == %@ OR label == %@", expected, expected)
-    if !summary.waitFor(matches, timeout: ScaledTimeouts.slowElement) {
-      XCTFail("Expected the summary “\(expected)”, found “\(self.summary)”", file: file, line: line)
+    if await !summary.waitFor(matches, timeout: ScaledTimeouts.slowElement) {
+      let found = await self.summary
+      Issue.record(
+        "Expected the summary “\(expected)”, found “\(found)”",
+        sourceLocation: sourceLocation
+      )
     }
   }
 
@@ -186,29 +197,31 @@ struct LogbookWindowScreen {
   /// the number is 0.
   func assertUncheckedRules(
     count: Int,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
     let button = app.descendant(id: "pageBar.uncheckedRules")
     guard count > 0 else {
-      button.assertHidden(timeout: ScaledTimeouts.slowElement, file: file, line: line)
-      button.assertNeverAppears(file: file, line: line)
+      await button.assertHidden(timeout: ScaledTimeouts.slowElement, sourceLocation: sourceLocation)
+      await button.assertNeverAppears(sourceLocation: sourceLocation)
       return
     }
-    button.assertExists(timeout: ScaledTimeouts.slowElement, file: file, line: line)
-    if !button.waitFor(NSPredicate(format: "label BEGINSWITH %@", "\(count) ")) {
-      XCTFail("Expected \(count) unchecked rules, found “\(button.text)”", file: file, line: line)
+    await button.assertExists(timeout: ScaledTimeouts.slowElement, sourceLocation: sourceLocation)
+    if await !button.waitFor(NSPredicate(format: "label BEGINSWITH %@", "\(count) ")) {
+      Issue.record(
+        "Expected \(count) unchecked rules, found “\(button.text)”",
+        sourceLocation: sourceLocation
+      )
     }
   }
 
   /// Undoes the last edit with the Edit menu's Undo item, which must name the action.
-  func undo(_ action: String, file: StaticString = #filePath, line: UInt = #line) {
-    app.clickMenuItem("Undo \(action)", in: "Edit", file: file, line: line)
+  func undo(_ action: String, sourceLocation: SourceLocation = #_sourceLocation) async {
+    await app.clickMenuItem("Undo \(action)", in: "Edit", sourceLocation: sourceLocation)
   }
 
   /// Shows or hides the inspector with the toolbar button.
-  func toggleInspector() {
-    app.buttons["toolbar.inspector"].assertExists().click()
+  func toggleInspector() async {
+    await app.buttons["toolbar.inspector"].assertExists().click()
   }
 
   /// Presses a View menu page shortcut, such as `1` for Data Sources.
@@ -224,25 +237,23 @@ struct LogbookWindowScreen {
   /// Fails the test unless a review queue's table is showing, by the queue's identifier.
   func assertShowsQueue(
     _ queue: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    app.outlines["findingsTable.\(queue)"].assertExists(file: file, line: line)
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    await app.outlines["findingsTable.\(queue)"].assertExists(sourceLocation: sourceLocation)
   }
 
   /// Fails the test unless the Violations table is showing.
-  func assertShowsViolationsTable(file: StaticString = #filePath, line: UInt = #line) {
-    violationsTable.assertExists(file: file, line: line)
+  func assertShowsViolationsTable(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await violationsTable.assertExists(sourceLocation: sourceLocation)
   }
 
   /// Fails the test unless the toolbar's inspector button is enabled or disabled.
   func assertInspectorButton(
     enabled: Bool,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    let button = app.buttons["toolbar.inspector"].assertExists(file: file, line: line)
-    XCTAssertEqual(button.isEnabled, enabled, file: file, line: line)
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    let button = await app.buttons["toolbar.inspector"].assertExists(sourceLocation: sourceLocation)
+    #expect(button.isEnabled == enabled, sourceLocation: sourceLocation)
   }
 
   /// Fails the test unless a menu item of the menu bar is enabled or disabled.
@@ -250,99 +261,104 @@ struct LogbookWindowScreen {
     _ title: String,
     in menu: String,
     enabled: Bool,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
     let bar = app.menuBars.firstMatch
     bar.menuBarItems[menu].click()
-    let item = bar.menuItems[title].assertExists(file: file, line: line)
-    XCTAssertEqual(item.isEnabled, enabled, "\(menu) ▸ \(title)", file: file, line: line)
+    let item = await bar.menuItems[title].assertExists(sourceLocation: sourceLocation)
+    #expect(item.isEnabled == enabled, "\(menu) ▸ \(title)", sourceLocation: sourceLocation)
     app.typeKey(.escape, modifierFlags: [])
   }
 
   /// Shows Audit & Fix ▸ Approved.
-  func showApproved() -> ApprovedScreen {
-    app.descendant(id: "sidebar.audit.approved").assertExists().click()
+  func showApproved() async -> ApprovedScreen {
+    await app.descendant(id: "sidebar.audit.approved").assertExists().click()
     return ApprovedScreen(app: app)
   }
 
   /// Shows Audit & Fix ▸ Applied History.
-  func showAppliedHistory() -> AppliedHistoryScreen {
-    app.descendant(id: "sidebar.audit.applied_history").assertExists().click()
+  func showAppliedHistory() async -> AppliedHistoryScreen {
+    await app.descendant(id: "sidebar.audit.applied_history").assertExists().click()
     return AppliedHistoryScreen(app: app)
   }
 
   /// Chooses Apply ▸ Back Up Logbook from the menu bar and waits for the backup to be reported
   /// on Data Sources.
-  func backUpFromMenu(file: StaticString = #filePath, line: UInt = #line) -> DataSourcesScreen {
-    app.clickMenuItem("Back Up Logbook", in: "Apply")
-    let dataSources = showDataSources()
-    dataSources.assertStatus(beginsWith: "Backed up", file: file, line: line)
+  func backUpFromMenu(
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async -> DataSourcesScreen {
+    await app.clickMenuItem("Back Up Logbook", in: "Apply")
+    let dataSources = await showDataSources()
+    await dataSources.assertStatus(beginsWith: "Backed up", sourceLocation: sourceLocation)
     return dataSources
   }
 
   /// Shows a rule's Violations page, by the rule's identifier, such as `no_nVGCurrency`.
-  func showRule(_ rule: String) {
-    app.descendant(id: "sidebar.rule.\(rule)").assertExists().click()
+  func showRule(_ rule: String) async {
+    await app.descendant(id: "sidebar.rule.\(rule)").assertExists().click()
   }
 
   /// Clicks the button on the page of a rule that didn't run that opens the setting it needs.
-  func openSettingsForUncheckedRule() -> LogbookSettingsScreen {
-    app.descendant(id: "ruleNotRunSettingsButton").assertExists().click()
+  func openSettingsForUncheckedRule() async -> LogbookSettingsScreen {
+    await app.descendant(id: "ruleNotRunSettingsButton").assertExists().click()
     return LogbookSettingsScreen(app: app)
   }
 
   /// Opens the page bar's list of rules that didn't run and clicks the button of one, by the
   /// rule's identifier.
-  func openSettingsForUncheckedRuleInPageBar(_ rule: String) -> LogbookSettingsScreen {
-    app.descendant(id: "pageBar.uncheckedRules").assertExists().click()
-    app.descendant(id: "pageBar.uncheckedRules.\(rule)").assertExists().click()
+  func openSettingsForUncheckedRuleInPageBar(_ rule: String) async -> LogbookSettingsScreen {
+    await app.descendant(id: "pageBar.uncheckedRules").assertExists().click()
+    await app.descendant(id: "pageBar.uncheckedRules.\(rule)").assertExists().click()
     return LogbookSettingsScreen(app: app)
   }
 
   /// Opens Logbook Settings with Audit ▸ Logbook Settings…'s shortcut.
-  func openLogbookSettings() -> LogbookSettingsScreen {
+  func openLogbookSettings() async -> LogbookSettingsScreen {
     app.typeKey(",", modifierFlags: [.command, .option])
     let sheet = LogbookSettingsScreen(app: app)
-    sheet.assertShown()
+    await sheet.assertShown()
     return sheet
   }
 
   /// Fails the test unless the page is the not-checked notice with a button titled `action`.
   func assertRuleNotChecked(
     offering action: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    app.descendant(id: "ruleNotRunSettingsButton").assertExists(file: file, line: line)
-    app.staticTexts["Not Checked"].assertExists(file: file, line: line)
-    app.buttons[action].assertExists(file: file, line: line)
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    await app.descendant(id: "ruleNotRunSettingsButton").assertExists(
+      sourceLocation: sourceLocation
+    )
+    await app.staticTexts["Not Checked"].assertExists(sourceLocation: sourceLocation)
+    await app.buttons[action].assertExists(sourceLocation: sourceLocation)
   }
 
   /// Fails the test unless the rule's page lists flights and isn't the not-checked notice.
-  func assertRuleChecked(file: StaticString = #filePath, line: UInt = #line) {
-    violationsTable.assertExists(file: file, line: line)
-    app.descendant(id: "ruleNotRunSettingsButton").assertHidden(file: file, line: line)
+  func assertRuleChecked(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await violationsTable.assertExists(sourceLocation: sourceLocation)
+    await app.descendant(id: "ruleNotRunSettingsButton").assertHidden(
+      sourceLocation: sourceLocation
+    )
   }
 
   /// Fails the test unless the page bar notes what the rule can't see.
-  func assertShowsLimitations(file: StaticString = #filePath, line: UInt = #line) {
-    app.descendant(id: "pageBar.limitations").assertExists(file: file, line: line)
+  func assertShowsLimitations(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await app.descendant(id: "pageBar.limitations").assertExists(sourceLocation: sourceLocation)
   }
 
   /// Fails the test unless a search that matches nothing replaced the Violations table.
-  func assertShowsNoMatches(file: StaticString = #filePath, line: UInt = #line) {
-    violationsTable.assertHidden(file: file, line: line)
-    app.staticTexts.matching(NSPredicate(format: "value BEGINSWITH %@", "No Results")).firstMatch
-      .assertExists(file: file, line: line)
+  func assertShowsNoMatches(sourceLocation: SourceLocation = #_sourceLocation) async {
+    await violationsTable.assertHidden(sourceLocation: sourceLocation)
+    let noResults = NSPredicate(format: "value BEGINSWITH %@", "No Results")
+    let notice = app.staticTexts.matching(noResults).firstMatch
+    await notice.assertExists(sourceLocation: sourceLocation)
   }
 
   /// Selects the table row showing an aircraft registration.
-  func selectFlight(withRegistration registration: String) {
+  func selectFlight(withRegistration registration: String) async {
     let cell = violationsTable.staticTexts.matching(
       NSPredicate(format: "value == %@", registration)
     ).firstMatch
-    cell.assertExists()
+    await cell.assertExists()
     cell.click()
   }
 
@@ -350,34 +366,38 @@ struct LogbookWindowScreen {
   /// flights.
   func assertShowsViolations(
     onFlights count: Int,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    violationsTable.assertExists(file: file, line: line)
-    if !waitUntil(timeout: ScaledTimeouts.short, { violationsTable.outlineRows.count == count }) {
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    await violationsTable.assertExists(sourceLocation: sourceLocation)
+    if await !waitUntil(
+      timeout: ScaledTimeouts.short,
+      { violationsTable.outlineRows.count == count }
+    ) {
       let rows = violationsTable.outlineRows.count
-      XCTFail("Expected \(count) flights with violations, found \(rows)", file: file, line: line)
+      Issue.record(
+        "Expected \(count) flights with violations, found \(rows)",
+        sourceLocation: sourceLocation
+      )
     }
   }
 
   /// Fails the test unless the inspector links to a regulation.
   func assertInspectorCites(
     _ citation: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    inspector.links[citation].assertExists(file: file, line: line)
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    await inspector.links[citation].assertExists(sourceLocation: sourceLocation)
   }
 }
 
-/// Polls a condition on the main run loop until it holds or the timeout passes, and returns
+/// Polls a condition, suspending between checks, until it holds or the timeout passes, and returns
 /// whether it held.
 @MainActor
-private func waitUntil(timeout: TimeInterval, _ condition: () -> Bool) -> Bool {
+func waitUntil(timeout: TimeInterval, _ condition: () -> Bool) async -> Bool {
   let deadline = Date.now.addingTimeInterval(timeout)
   while !condition() {
     if Date.now >= deadline { return false }
-    RunLoop.current.run(until: .now.addingTimeInterval(0.2))
+    try? await Task.sleep(for: .milliseconds(200))
   }
   return true
 }

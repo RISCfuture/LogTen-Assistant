@@ -1,4 +1,5 @@
-import XCTest
+import Testing
+import XCUIAutomation
 import XCUITestKit
 
 /// The Logbook Setup sheet a logbook with no saved settings shows before its first audit.
@@ -16,7 +17,7 @@ struct LogbookSetupScreen {
    sample logbook's Monterey flight. Further launch arguments, such as an appearance, go before
    `-UITestSetup`.
    */
-  static func launchWithSampleLogbook(extraArguments: [String] = []) -> Self {
+  static func launchWithSampleLogbook(extraArguments: [String] = []) async -> Self {
     let app = XCUIApplication()
     // `-UITestSetup` takes no value, so it goes last: the argument after it would be read as its
     // value, and a stray `flysto` would make the app try to open a file.
@@ -24,110 +25,115 @@ struct LogbookSetupScreen {
       "-ApplePersistenceIgnoreState", "YES", "-UITestFixture", "sample", "-UITestStubs", "flysto"
     ]
     app.launchArguments += extraArguments + ["-UITestSetup"]
-    app.launchAndWaitUntilReady { $0.sheets.firstMatch }
+    await app.launchAndWaitUntilReady { $0.sheets.firstMatch }
     let screen = Self(app: app)
-    screen.assertShowsStep("Pilot")
+    await screen.assertShowsStep("Pilot")
     return screen
   }
 
   /// Goes to the next step with Continue.
   @discardableResult
-  func `continue`() -> Self {
-    app.buttons["logbookSetup.continue"].assertExists().click()
+  func `continue`() async -> Self {
+    await app.buttons["logbookSetup.continue"].assertExists().click()
     return self
   }
 
   /// Goes to the previous step with Back.
   @discardableResult
-  func back() -> Self {
-    app.buttons["logbookSetup.back"].assertExists().click()
+  func back() async -> Self {
+    await app.buttons["logbookSetup.back"].assertExists().click()
     return self
   }
 
   /// Syncs FlySto from the Data Sources step and waits for the sync to report.
   @discardableResult
-  func syncFlySto(file: StaticString = #filePath, line: UInt = #line) -> Self {
-    app.buttons["logbookSetup.syncFlySto"].assertExists(file: file, line: line).click()
-    let status = app.descendant(id: "logbookSetup.status").assertExists(
+  func syncFlySto(sourceLocation: SourceLocation = #_sourceLocation) async -> Self {
+    let button = app.buttons["logbookSetup.syncFlySto"]
+    await button.assertExists(sourceLocation: sourceLocation).click()
+    let status = await app.descendant(id: "logbookSetup.status").assertExists(
       timeout: ScaledTimeouts.slowElement,
-      file: file,
-      line: line
+      sourceLocation: sourceLocation
     )
     let synced = NSPredicate(
       format: "value BEGINSWITH %@ OR label BEGINSWITH %@",
       "Synced",
       "Synced"
     )
-    if !status.waitFor(synced, timeout: ScaledTimeouts.slowElement) {
-      XCTFail("Expected the sync to report, found “\(status.text)”", file: file, line: line)
+    if await !status.waitFor(synced, timeout: ScaledTimeouts.slowElement) {
+      Issue.record(
+        "Expected the sync to report, found “\(status.text)”",
+        sourceLocation: sourceLocation
+      )
     }
     return self
   }
 
   /// Checks or unchecks "Others Fly It" for an aircraft on the Aircraft step.
   @discardableResult
-  func setOthersFly(_ registration: String, on isOn: Bool) -> Self {
-    setCheckbox(id: "logbookSetup.aircraft.\(registration)", on: isOn)
+  func setOthersFly(_ registration: String, on isOn: Bool) async -> Self {
+    await setCheckbox(id: "logbookSetup.aircraft.\(registration)", on: isOn)
   }
 
   /// Checks or unchecks "not an airport" for a place on the Places step, by its identifier.
   @discardableResult
-  func setNotAirport(_ identifier: String, on isOn: Bool) -> Self {
-    setCheckbox(id: "logbookSetup.places.\(identifier)", on: isOn)
+  func setNotAirport(_ identifier: String, on isOn: Bool) async -> Self {
+    await setCheckbox(id: "logbookSetup.places.\(identifier)", on: isOn)
   }
 
   /// Clicks Skip Setup…, which asks to confirm.
   @discardableResult
-  func skip() -> Self {
-    app.buttons["logbookSetup.skip"].assertExists().click()
-    app.buttons["logbookSetup.skip.confirm"].assertExists()
+  func skip() async -> Self {
+    await app.buttons["logbookSetup.skip"].assertExists().click()
+    await app.buttons["logbookSetup.skip.confirm"].assertExists()
     return self
   }
 
   /// Clicks Cancel in the skip confirmation, which leaves the sheet where it was.
   @discardableResult
-  func cancelSkip() -> Self {
-    app.buttons["logbookSetup.skip.cancel"].assertExists().click()
-    app.buttons["logbookSetup.skip.confirm"].assertHidden()
+  func cancelSkip() async -> Self {
+    await app.buttons["logbookSetup.skip.cancel"].assertExists().click()
+    await app.buttons["logbookSetup.skip.confirm"].assertHidden()
     return self
   }
 
   /// Clicks Skip Setup in the skip confirmation and waits for the audit.
-  func confirmSkip() -> LogbookWindowScreen {
-    app.buttons["logbookSetup.skip.confirm"].assertExists().click()
-    return auditStarted()
+  func confirmSkip() async -> LogbookWindowScreen {
+    await app.buttons["logbookSetup.skip.confirm"].assertExists().click()
+    return await auditStarted()
   }
 
   /// Clicks Start Audit on the last step and waits for the audit.
-  func startAudit() -> LogbookWindowScreen {
-    app.buttons["logbookSetup.finish"].assertExists().click()
-    return auditStarted()
+  func startAudit() async -> LogbookWindowScreen {
+    await app.buttons["logbookSetup.finish"].assertExists().click()
+    return await auditStarted()
   }
 
   /// Fails the test unless the sheet shows a step, by its name in the step indicator.
   func assertShowsStep(
     _ step: String,
-    file: StaticString = #filePath,
-    line: UInt = #line
-  ) {
-    stepIndicator.assertExists(file: file, line: line)
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) async {
+    await stepIndicator.assertExists(sourceLocation: sourceLocation)
     let matches = NSPredicate(format: "label ENDSWITH %@", ": \(step)")
-    if !stepIndicator.waitFor(matches) {
-      XCTFail("Expected the “\(step)” step, found “\(stepIndicator.label)”", file: file, line: line)
+    if await !stepIndicator.waitFor(matches) {
+      Issue.record(
+        "Expected the “\(step)” step, found “\(stepIndicator.label)”",
+        sourceLocation: sourceLocation
+      )
     }
   }
 
   /// Waits for the sheet to close and the audit to select Logbook Consistency.
-  private func auditStarted() -> LogbookWindowScreen {
-    sheet.assertHidden()
-    app.outlines["findingsTable.logbook_consistency"].assertExists(
+  private func auditStarted() async -> LogbookWindowScreen {
+    await sheet.assertHidden()
+    await app.outlines["findingsTable.logbook_consistency"].assertExists(
       timeout: ScaledTimeouts.slowElement
     )
     return LogbookWindowScreen(app: app)
   }
 
-  private func setCheckbox(id: String, on isOn: Bool) -> Self {
-    let checkbox = app.descendant(id: id).assertExists()
+  private func setCheckbox(id: String, on isOn: Bool) async -> Self {
+    let checkbox = await app.descendant(id: id).assertExists()
     if checkbox.isOn != isOn { checkbox.click() }
     return self
   }

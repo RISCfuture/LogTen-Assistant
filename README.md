@@ -46,7 +46,7 @@ The app checks GitHub for newer releases and offers to download them.
 | Path | Contents |
 | --- | --- |
 | `LogTen Assistant/` | The SwiftUI app: windows, menus, settings, the Apply sheet and App Intents. |
-| `LogTen AssistantUITests/` | XCUITest flows, with screen objects built on XCUITestKit. |
+| `LogTen AssistantUITests/` | UI test flows, with screen objects built on XCUITestKit. |
 | `Packages/LogbookKit/` | The logic, as a local Swift package with one module per concern. |
 
 LogbookKit's modules:

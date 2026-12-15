@@ -1,34 +1,38 @@
-import XCTest
+import Testing
 
-final class AuditFlowTests: XCTestCase {
-  @MainActor
-  func testRecordsTheApprovedCorrections() {
-    let window = LogbookWindowScreen.launchWithSampleLogbook(stubsFlySto: true)
-    let emptyQueue = window.showChecks("recorded_flight_data")
-    emptyQueue.assertShowsNoTable()
-    let dataSources = emptyQueue.showDataSourcesFromEmptyState().syncFlyStoFromPage()
-    XCTAssertEqual(dataSources.status, "Synced 1 FlySto log.")
+@MainActor
+struct `Audit flow` {
+  @Test
+  func `records the approved corrections`() async {
+    let window = await LogbookWindowScreen.launchWithSampleLogbook(stubsFlySto: true)
+    let emptyQueue = await window.showChecks("recorded_flight_data")
+    await emptyQueue.assertShowsNoTable()
+    let dataSources = await emptyQueue.showDataSourcesFromEmptyState().syncFlyStoFromPage()
+    #expect(await dataSources.status == "Synced 1 FlySto log.")
 
-    let comparisons = window.showChecks("recorded_flight_data").selectFinding(onAircraft: "N4321K")
-    comparisons.assertProposesChange(to: "flight_actualArrivalTime")
-    comparisons.fix()
+    let comparisons = await window.showChecks("recorded_flight_data").selectFinding(
+      onAircraft: "N4321K"
+    )
+    await comparisons.assertProposesChange(to: "flight_actualArrivalTime")
+    await comparisons.fix()
 
-    let times = window.showChecks("times").selectFinding(onAircraft: "N2468P")
-    times.assertProposesChange(to: "flight_sic")
-    times.chooseCorrection(1)
-    times.assertProposesChange(to: "flight_pic")
-    times.fix()
+    let times = await window.showChecks("times").selectFinding(onAircraft: "N2468P")
+    await times.assertProposesChange(to: "flight_sic")
+    await times.chooseCorrection(1)
+    await times.assertProposesChange(to: "flight_pic")
+    await times.fix()
 
-    let history = window.showApproved().applyApprovedFixes().backUpAndApply().showAppliedHistory()
-    history.assertAppliedChange(to: "flight_actualArrivalTime")
-    history.assertAppliedChange(to: "flight_pic")
+    let applyReview = await window.showApproved().applyApprovedFixes()
+    let history = await applyReview.backUpAndApply().showAppliedHistory()
+    await history.assertAppliedChange(to: "flight_actualArrivalTime")
+    await history.assertAppliedChange(to: "flight_pic")
 
-    let approved = window.showApproved()
-    approved.assertNotesRecordedFixes()
-    approved.assertRowsMarkedRecorded()
-    let sheet = approved.applyApprovedFixes()
-    sheet.assertShowsRecordedBefore()
-    sheet.cancel()
-    XCTAssertEqual(window.showAppliedHistory().summary, "2 batches recorded, not sent to LogTen")
+    let approved = await window.showApproved()
+    await approved.assertNotesRecordedFixes()
+    await approved.assertRowsMarkedRecorded()
+    let sheet = await approved.applyApprovedFixes()
+    await sheet.assertShowsRecordedBefore()
+    await sheet.cancel()
+    #expect(await window.showAppliedHistory().summary == "2 batches recorded, not sent to LogTen")
   }
 }

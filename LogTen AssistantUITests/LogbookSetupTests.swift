@@ -1,35 +1,36 @@
-import XCTest
+import Testing
 
 /// The first-run sheet that asks for a logbook's settings before its first audit.
-final class LogbookSetupTests: XCTestCase {
-  @MainActor
-  func testWalkingThroughTheStepsThenStartingTheAuditSavesTheChoices() {
-    let setup = LogbookSetupScreen.launchWithSampleLogbook()
+@MainActor
+struct `Logbook setup` {
+  @Test
+  func `saves the choices when the steps are walked through and the audit started`() async {
+    let setup = await LogbookSetupScreen.launchWithSampleLogbook()
 
-    setup.continue().assertShowsStep("Custom Fields")
-    setup.continue().assertShowsStep("Aircraft")
-    setup.setOthersFly("N529SF", on: true)
-    setup.continue().assertShowsStep("Places")
-    setup.setNotAirport("BERRYESSA", on: false)
-    setup.continue().assertShowsStep("Data Sources")
-    setup.back().assertShowsStep("Places")
-    setup.continue().syncFlySto()
+    await setup.continue().assertShowsStep("Custom Fields")
+    await setup.continue().assertShowsStep("Aircraft")
+    await setup.setOthersFly("N529SF", on: true)
+    await setup.continue().assertShowsStep("Places")
+    await setup.setNotAirport("BERRYESSA", on: false)
+    await setup.continue().assertShowsStep("Data Sources")
+    await setup.back().assertShowsStep("Places")
+    await setup.continue().syncFlySto()
 
-    let window = setup.startAudit()
-    window.assertShowsQueue("logbook_consistency")
+    let window = await setup.startAudit()
+    await window.assertShowsQueue("logbook_consistency")
 
-    let settings = window.openLogbookSettings()
-    settings.choosePage("aircraft").assertAircraftIgnoresUnmatched("N529SF", isOn: true)
-    settings.assertNonAirportPlaces(doNotInclude: "BERRYESSA")
+    let settings = await window.openLogbookSettings()
+    await settings.choosePage("aircraft").assertAircraftIgnoresUnmatched("N529SF", isOn: true)
+    await settings.assertNonAirportPlaces(doNotInclude: "BERRYESSA")
   }
 
-  @MainActor
-  func testSkippingSetupAsksFirstThenAuditsWithTheSuggestedSettings() {
-    let setup = LogbookSetupScreen.launchWithSampleLogbook()
+  @Test
+  func `asks before skipping setup, then audits with the suggested settings`() async {
+    let setup = await LogbookSetupScreen.launchWithSampleLogbook()
 
-    setup.skip().cancelSkip().assertShowsStep("Pilot")
+    await setup.skip().cancelSkip().assertShowsStep("Pilot")
 
-    let window = setup.skip().confirmSkip()
-    window.assertShowsQueue("logbook_consistency")
+    let window = await setup.skip().confirmSkip()
+    await window.assertShowsQueue("logbook_consistency")
   }
 }

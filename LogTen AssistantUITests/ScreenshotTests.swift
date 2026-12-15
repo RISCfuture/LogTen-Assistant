@@ -1,4 +1,6 @@
-import XCTest
+import Foundation
+import Testing
+import XCUIAutomation
 import XCUITestKit
 
 /**
@@ -6,114 +8,111 @@ import XCUITestKit
  rather than pictures someone retakes by hand.
 
  Not part of an ordinary test run: it skips unless `CAPTURE_SCREENSHOTS=1` reaches the runner,
- which `fastlane screenshots` arranges with a `TEST_RUNNER_` environment variable. A Mac whose display or accessibility settings would change what is drawn skips the whole class
- rather than quietly producing different images.
+ which `fastlane screenshots` arranges with a `TEST_RUNNER_` environment variable. A Mac whose
+ display or accessibility settings would change what is drawn skips the whole suite rather than
+ quietly producing different images.
 
  Every image is taken twice, once per appearance, and attached under a slug that
  `Scripts/export-screenshots.sh` maps to the files the pages reference.
  */
-final class ScreenshotTests: XCTestCase {
+@MainActor
+struct Screenshots: ScreenshotCapturing {
   /// The review queue row of the sample's Seat Time finding, which the window and the inspector
   /// show selected.
   private static let seatTimeRow = 1
 
-  override func setUpWithError() throws {
-    continueAfterFailure = false
-    try XCTSkipUnless(
-      ProcessInfo.processInfo.environment["CAPTURE_SCREENSHOTS"] == "1",
-      "Screenshots are taken by `fastlane screenshots`, not by an ordinary test run."
-    )
+  init() throws {
+    guard ProcessInfo.processInfo.environment["CAPTURE_SCREENSHOTS"] == "1" else {
+      try Test.cancel(
+        "Screenshots are taken by `fastlane screenshots`, not by an ordinary test run."
+      )
+    }
     if let unmet = ScreenshotPreconditions.unmetRequirement {
-      throw XCTSkip("Screenshots need a capture-ready Mac: \(unmet).")
+      try Test.cancel("Screenshots need a capture-ready Mac: \(unmet).")
     }
   }
 
-  @MainActor
-  func testCapturesLightAppearance() { captureEverything(in: .light) }
+  @Test
+  func `captures the light appearance`() async throws { try await captureEverything(in: .light) }
 
-  @MainActor
-  func testCapturesDarkAppearance() { captureEverything(in: .dark) }
+  @Test
+  func `captures the dark appearance`() async throws { try await captureEverything(in: .dark) }
 
   /// Every image, with one launch for each window or sheet that the others can't be taken from.
-  @MainActor
-  private func captureEverything(in appearance: ScreenshotAppearance) {
-    captureLogbookWindow(in: appearance)
-    captureLogbookSettings(in: appearance)
-    captureSetup(in: appearance)
-    captureAppSettings(in: appearance)
+  private func captureEverything(in appearance: ScreenshotAppearance) async throws {
+    try await captureLogbookWindow(in: appearance)
+    try await captureLogbookSettings(in: appearance)
+    try await captureSetup(in: appearance)
+    try await captureAppSettings(in: appearance)
   }
 
   /// The logbook window's pages and inspector, then the Apply sheet's first two steps, in one
   /// launch of the sample logbook.
-  @MainActor
-  private func captureLogbookWindow(in appearance: ScreenshotAppearance) {
-    let window = LogbookWindowScreen.launchWithSampleLogbook(
+  private func captureLogbookWindow(in appearance: ScreenshotAppearance) async throws {
+    let window = await LogbookWindowScreen.launchWithSampleLogbook(
       windowSize: ScreenshotAppearance.windowSize,
       extraArguments: appearance.launchArguments
     )
     let frame = window.logbookWindow
-    _ = window.showQueue("logbook_consistency").selectRow(Self.seatTimeRow)
+    _ = await window.showQueue("logbook_consistency").selectRow(Self.seatTimeRow)
 
     parkPointer(beside: frame)
-    capture(appearance.slug("logbook-window"), of: frame)
-    capture(
+    try await capture(appearance.slug("logbook-window"), of: frame)
+    try await capture(
       appearance.slug("finding-inspector"),
       of: frame,
       region: window.inspectorColumn(in: frame)
     )
 
-    window.showViolations()
-    capture(appearance.slug("violations"), of: frame)
+    await window.showViolations()
+    try await capture(appearance.slug("violations"), of: frame)
 
-    _ = window.showDataSources()
-    capture(appearance.slug("data-sources"), of: frame)
+    _ = await window.showDataSources()
+    try await capture(appearance.slug("data-sources"), of: frame)
 
-    let queue = window.showQueue("logbook_consistency").selectRow(Self.seatTimeRow)
-    queue.chooseCorrection(0).fix()
-    let review = window.showApproved().applyApprovedFixesFromToolbar()
-    capture(appearance.slug("apply-review"), of: window.sheet)
-    _ = review.continueToBackUp()
-    capture(appearance.slug("apply-backup"), of: window.sheet)
+    let queue = await window.showQueue("logbook_consistency").selectRow(Self.seatTimeRow)
+    await queue.chooseCorrection(0).fix()
+    let review = await window.showApproved().applyApprovedFixesFromToolbar()
+    try await capture(appearance.slug("apply-review"), of: window.sheet)
+    _ = await review.continueToBackUp()
+    try await capture(appearance.slug("apply-backup"), of: window.sheet)
     window.app.terminate()
   }
 
   /// The Logbook Settings sheet's Pilot and Rules pages.
-  @MainActor
-  private func captureLogbookSettings(in appearance: ScreenshotAppearance) {
-    let window = LogbookWindowScreen.launchWithSampleLogbook(
+  private func captureLogbookSettings(in appearance: ScreenshotAppearance) async throws {
+    let window = await LogbookWindowScreen.launchWithSampleLogbook(
       windowSize: ScreenshotAppearance.windowSize,
       extraArguments: appearance.launchArguments
     )
-    let settings = window.openLogbookSettings()
+    let settings = await window.openLogbookSettings()
     parkPointer(beside: window.logbookWindow)
-    capture(appearance.slug("logbook-settings"), of: window.sheet)
+    try await capture(appearance.slug("logbook-settings"), of: window.sheet)
 
-    settings.choosePage("rules")
-    capture(appearance.slug("logbook-rules"), of: window.sheet)
+    await settings.choosePage("rules")
+    try await capture(appearance.slug("logbook-rules"), of: window.sheet)
     window.app.terminate()
   }
 
   /// The Aircraft step of Logbook Setup.
-  @MainActor
-  private func captureSetup(in appearance: ScreenshotAppearance) {
-    let setup = LogbookSetupScreen.launchWithSampleLogbook(
+  private func captureSetup(in appearance: ScreenshotAppearance) async throws {
+    let setup = await LogbookSetupScreen.launchWithSampleLogbook(
       extraArguments: appearance.captureArguments
     )
-    setup.continue().continue().assertShowsStep("Aircraft")
+    await setup.continue().continue().assertShowsStep("Aircraft")
     parkPointer(beside: setup.sheet)
-    capture(appearance.slug("setup-aircraft"), of: setup.sheet)
+    try await capture(appearance.slug("setup-aircraft"), of: setup.sheet)
     setup.app.terminate()
   }
 
   /// The app-wide Settings window, on its Accounts tab with FlySto set up.
-  @MainActor
-  private func captureAppSettings(in appearance: ScreenshotAppearance) {
-    let open = OpenLogbookScreen.launch(
+  private func captureAppSettings(in appearance: ScreenshotAppearance) async throws {
+    let open = await OpenLogbookScreen.launch(
       extraArguments: ["-UITestStubs", "flysto"] + appearance.captureArguments
     )
-    let settings = open.openSettings().showAccounts()
+    let settings = await open.openSettings().showAccounts()
     parkPointer(beside: settings.window)
-    capture(appearance.slug("app-settings"), of: settings.window)
+    try await capture(appearance.slug("app-settings"), of: settings.window)
     open.app.terminate()
   }
 }

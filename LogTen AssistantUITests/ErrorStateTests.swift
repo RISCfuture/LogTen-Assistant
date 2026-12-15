@@ -1,26 +1,27 @@
-import XCTest
+import Testing
 
 /// What a person sees when opening a logbook or fetching data fails.
-final class ErrorStateTests: XCTestCase {
-  @MainActor
-  func testALogbookThatFailsToOpenExplainsWhyAndOffersTryAgain() {
-    let screen = LogbookOpenErrorScreen.launch()
-    screen.assertExplainsTheFailure()
-    screen.assertShowsNoLogbook()
+@MainActor
+struct `Error states` {
+  @Test
+  func `explains why a logbook failed to open and offers Try Again`() async {
+    let screen = await LogbookOpenErrorScreen.launch()
+    await screen.assertExplainsTheFailure()
+    await screen.assertShowsNoLogbook()
 
-    screen.tryAgain()
-    screen.assertExplainsTheFailure()
+    await screen.tryAgain()
+    await screen.assertExplainsTheFailure()
   }
 
-  @MainActor
-  func testAFailedFlyStoSyncReportsTheErrorAndLeavesTheSyncAvailable() {
-    let window = LogbookWindowScreen.launchWithSampleLogbook(
+  @Test
+  func `reports a failed FlySto sync and leaves the sync available`() async {
+    let window = await LogbookWindowScreen.launchWithSampleLogbook(
       extraArguments: ["-UITestStubs", "flysto-offline"]
     )
-    let dataSources = window.showDataSources()
-    dataSources.startFlyStoSync()
+    let dataSources = await window.showDataSources()
+    await dataSources.startFlyStoSync()
 
-    window.dismissErrorAlert()
-    dataSources.assertCanSyncFlySto()
+    await window.dismissErrorAlert()
+    await dataSources.assertCanSyncFlySto()
   }
 }

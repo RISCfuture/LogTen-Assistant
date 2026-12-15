@@ -1,18 +1,19 @@
-import XCTest
+import Testing
 
-final class LaunchTests: XCTestCase {
-  @MainActor
-  func testLaunchesToTheOpenLogbookWindow() {
-    let screen = OpenLogbookScreen.launch()
-    screen.assertOffersDefaultLogbook()
+@MainActor
+struct `Launch` {
+  @Test
+  func `launches to the Open Logbook window`() async {
+    let screen = await OpenLogbookScreen.launch()
+    await screen.assertOffersDefaultLogbook()
   }
 
-  @MainActor
-  func testAboutWindowOpensItsAcknowledgements() {
-    let about = OpenLogbookScreen.launch().openAbout()
-    about.assertShowsIdentityAndLinks()
+  @Test
+  func `opens the acknowledgements from the About window`() async {
+    let about = await OpenLogbookScreen.launch().openAbout()
+    await about.assertShowsIdentityAndLinks()
 
-    about.openAcknowledgements()
-    about.assertAcknowledgementsSections()
+    await about.openAcknowledgements()
+    await about.assertAcknowledgementsSections()
   }
 }
