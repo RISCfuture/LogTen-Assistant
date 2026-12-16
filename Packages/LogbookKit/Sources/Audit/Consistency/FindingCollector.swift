@@ -55,8 +55,6 @@ struct FindingCollector {
     findings.filter { $0.rule == rule.id && $0.recordIDs == [recordID] }
   }
 
-  func analysis(of id: FindingID) -> FindingAnalysis? { analyses[id] }
-
   /// The findings of enabled rules, ordered by rule and identifier, with their analyses.
   func result(enabling isEnabled: (RuleID) -> Bool) -> ConsistencyAuditResult {
     let kept = findings.filter { isEnabled($0.rule) }

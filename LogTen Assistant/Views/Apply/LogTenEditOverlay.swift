@@ -19,9 +19,6 @@ final class LogTenEditOverlay: NSObject, NSWindowDelegate {
   private var panel: NSPanel?
   private var activationObserver: (any NSObjectProtocol)?
 
-  /// Whether the panel is open.
-  var isShown: Bool { panel != nil }
-
   private static func makePanel<Content: View>(title: String, content: Content) -> NSPanel {
     let panel = NSPanel(
       contentRect: NSRect(origin: .zero, size: size),
