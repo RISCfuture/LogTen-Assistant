@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import XCUITestKit
 
 private let isMacOS27_0 = {
   let system = ProcessInfo.processInfo.operatingSystemVersion
@@ -9,6 +10,7 @@ private let isMacOS27_0 = {
 /// Decisions on the sample logbook's two Logbook Consistency findings: row 0, Crew Seat, which
 /// proposes no correction, and row 1, Seat Time, which offers several.
 @MainActor
+@Suite(.terminatesApp)
 struct `Review decisions` {
   private static let crewSeat = 0
   private static let seatTime = 1

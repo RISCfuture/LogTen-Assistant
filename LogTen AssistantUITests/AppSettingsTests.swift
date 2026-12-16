@@ -1,8 +1,10 @@
 import Testing
+import XCUITestKit
 
 /// The app-wide Settings window. Each test leaves the settings it changes as it found them, since
 /// the app keeps them between launches.
 @MainActor
+@Suite(.terminatesApp)
 struct `App settings` {
   private func openSettings() async -> AppSettingsScreen {
     await OpenLogbookScreen.launch(extraArguments: ["-UITestStubs", "flysto"]).openSettings()

@@ -1,7 +1,9 @@
 import Testing
+import XCUITestKit
 
 /// The first-run sheet that asks for a logbook's settings before its first audit.
 @MainActor
+@Suite(.terminatesApp)
 struct `Logbook setup` {
   @Test
   func `saves the choices when the steps are walked through and the audit started`() async {

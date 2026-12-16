@@ -1,6 +1,8 @@
 import Testing
+import XCUITestKit
 
 @MainActor
+@Suite(.terminatesApp)
 struct `Audit flow` {
   @Test
   func `records the approved corrections`() async {

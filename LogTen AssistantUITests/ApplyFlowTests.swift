@@ -1,7 +1,9 @@
 import Testing
+import XCUITestKit
 
 /// Data Sources, the Approved page and the Apply sheet on the sample logbook.
 @MainActor
+@Suite(.terminatesApp)
 struct `Apply flow` {
   private static let crewSeat = 0
   private static let seatTime = 1

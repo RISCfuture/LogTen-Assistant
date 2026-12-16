@@ -1,7 +1,9 @@
 import Testing
+import XCUITestKit
 
 /// Edits to the sample logbook's settings and the audit they trigger.
 @MainActor
+@Suite(.terminatesApp)
 struct `Logbook settings` {
   private static let proficiencyCheck = "no_proficiency_check"
   private static let flightsWithViolations = 4

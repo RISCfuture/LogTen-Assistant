@@ -1,6 +1,8 @@
 import Testing
+import XCUITestKit
 
 @MainActor
+@Suite(.terminatesApp)
 struct `Violations page` {
   private static let flightsWithViolations = 4
   private static let uncheckedRules = 2

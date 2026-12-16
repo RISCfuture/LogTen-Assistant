@@ -1,7 +1,9 @@
 import Testing
+import XCUITestKit
 
 /// What a person sees when opening a logbook or fetching data fails.
 @MainActor
+@Suite(.terminatesApp)
 struct `Error states` {
   @Test
   func `explains why a logbook failed to open and offers Try Again`() async {

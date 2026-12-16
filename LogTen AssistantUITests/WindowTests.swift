@@ -1,6 +1,8 @@
 import Testing
+import XCUITestKit
 
 @MainActor
+@Suite(.terminatesApp)
 struct `Logbook window` {
   @Test
   func `moves between pages with View menu shortcuts while the inspector follows`() async {

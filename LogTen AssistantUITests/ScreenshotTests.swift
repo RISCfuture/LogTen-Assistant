@@ -16,6 +16,7 @@ import XCUITestKit
  `Scripts/export-screenshots.sh` maps to the files the pages reference.
  */
 @MainActor
+@Suite(.terminatesApp)
 struct Screenshots: ScreenshotCapturing {
   /// The review queue row of the sample's Seat Time finding, which the window and the inspector
   /// show selected.
@@ -113,6 +114,5 @@ struct Screenshots: ScreenshotCapturing {
     let settings = await open.openSettings().showAccounts()
     parkPointer(beside: settings.window)
     try await capture(appearance.slug("app-settings"), of: settings.window)
-    open.app.terminate()
   }
 }

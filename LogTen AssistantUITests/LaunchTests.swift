@@ -1,6 +1,8 @@
 import Testing
+import XCUITestKit
 
 @MainActor
+@Suite(.terminatesApp)
 struct `Launch` {
   @Test
   func `launches to the Open Logbook window`() async {
