@@ -381,6 +381,8 @@ struct CurrencyReporter {
   }
 
   private func dayString(_ date: Date) -> String {
-    date.formatted(.iso8601(timeZone: context.calendar.timeZone).year().month().day())
+    date.formatted(
+      Date.ISO8601FormatStyle(timeZone: context.calendar.timeZone).year().month().day()
+    )
   }
 }
