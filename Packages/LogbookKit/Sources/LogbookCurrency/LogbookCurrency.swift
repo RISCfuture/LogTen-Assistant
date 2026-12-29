@@ -9,7 +9,7 @@ import Workspace
 /// It reads a snapshot of the logbook with the settings saved by LogTen Assistant, and writes
 /// only counts and days: no flights, places, people or registrations.
 @main
-struct LogbookCurrency {
+enum LogbookCurrency {
   private static let usage = """
     Usage: logbook-currency [--types SF50,RV7,SR22,CJ6] [--output FILE] [--logbook FOLDER]
 

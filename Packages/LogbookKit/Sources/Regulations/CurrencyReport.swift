@@ -118,7 +118,7 @@ public struct CurrencyReport: Hashable, Codable, Sendable {
       /// Tasks are missing, and logging them restores currency.
       case short
       /// Currency lapsed more than 6 calendar months ago, so only a proficiency check restores it.
-      case proficiencyCheck
+      case proficiencyCheck = "proficiency_check"
       /// The logbook shows no proficiency check or instrument rating to reckon from.
       case unknown
     }
@@ -158,7 +158,8 @@ struct CurrencyReporter {
       airplanes: reported.map { type, aircraft in
         let flight = proposedFlight(in: aircraft)
         let day = dayLandings(for: flight)
-        return CurrencyReport.Airplane(name: type, day: day, night: nightLandings(for: flight, day: day))
+        let night = nightLandings(for: flight, day: day)
+        return CurrencyReport.Airplane(name: type, day: day, night: night)
       },
       instrument: instrument(),
       flightReviewThrough: flightReviewThrough(),
@@ -186,9 +187,9 @@ struct CurrencyReporter {
       .startDate(from: today, in: context.calendar)
     return
       flightsByType
-      .map { type, flights in (type: type, count: flights.count { $0.date >= start }) }
-      .filter { !$0.type.isEmpty && $0.count > 0 }
-      .sorted { ($1.count, $0.type) < ($0.count, $1.type) }
+      .map { type, flights in (type: type, flown: flights.count { $0.date >= start }) }
+      .filter { !$0.type.isEmpty && $0.flown > 0 }
+      .sorted { ($1.flown, $0.type) < ($0.flown, $1.type) }
       .prefix(Self.defaultTypeCount)
       .map(\.type)
   }

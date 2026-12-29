@@ -24,7 +24,8 @@ for candidate in "$HOME/Library/CloudStorage/Dropbox" "$HOME/Dropbox"; do
   if [ -d "$candidate" ]; then dropbox="$candidate"; break; fi
 done
 if [ -z "$dropbox" ]; then echo "Couldn't find your Dropbox folder." >&2; exit 1; fi
-output="$dropbox/Widgets/currency.json"
+output="$dropbox/Widgets/currency.txt"
+# JSON, but named .txt: Dropbox's connector reads the text of plain-text files.
 
 swift build --package-path "$package" -c release --product logbook-currency
 products="$(swift build --package-path "$package" -c release --show-bin-path)"
