@@ -15,6 +15,10 @@ Checks a logbook against the pilot currency regulations of 14 CFR part 61.
 - ``FlightViolations``
 - ``Violation``
 
+### Looking ahead
+
+- ``CurrencyReport``
+
 ### Rules
 
 - ``RegulationRule``

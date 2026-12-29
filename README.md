@@ -71,6 +71,13 @@ Each module has a DocC catalog; build the documentation with
 `xcodebuild docbuild -scheme LogbookKit` from `Packages/LogbookKit`. CI builds them and fails
 on a warning in LogbookKit's own sources.
 
+## Currency export
+
+`logbook-currency`, a command-line tool in LogbookKit, writes what the pilot still needs for
+passenger, instrument, 61.58 and flight-review currency as JSON. It holds only counts and days.
+`Scripts/install-currency-export.sh` runs it every hour and saves the file to Dropbox for the
+iPhone currency widget. The logbook has to be set up in LogTen Assistant first.
+
 ## Building and testing
 
 Use your own DerivedData so parallel builds don't collide:

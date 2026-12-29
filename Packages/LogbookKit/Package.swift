@@ -49,7 +49,8 @@ let package = Package(
   defaultLocalization: "en",
   platforms: [.macOS(.v27)],
   products: [
-    .library(name: "LogbookKit", targets: libraryModules)
+    .library(name: "LogbookKit", targets: libraryModules),
+    .executable(name: "logbook-currency", targets: ["LogbookCurrency"])
   ],
   dependencies: [
     .package(url: "https://github.com/RISCfuture/SwiftNASR.git", from: "5.0.1"),
@@ -105,6 +106,12 @@ let package = Package(
     module(
       "PilotLookup",
       dependencies: ["LogbookModel", "Diagnostics", .product(name: "SwiftAirmen", package: "SwiftAirmen")]
+    ),
+
+    .executableTarget(
+      name: "LogbookCurrency",
+      dependencies: ["LogbookModel", "LogbookStore", "Regulations", "Workspace"],
+      swiftSettings: swiftSettings
     ),
 
     .target(name: "ExceptionCatching"),
